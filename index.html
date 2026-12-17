@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Working with AI, on purpose · Dawn Dank</title>
+<meta name="description" content="A change project by Dawn Dank (Bard MBA): an AI inventory, AI use policy, team agreements, client opt-out and AI footprint estimate for a six-person climate fintech, with peer benchmarks and sourced evidence.">
+<meta name="author" content="Dawn Dank">
+<meta name="theme-color" content="#28322F">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://dawntess03.github.io/Working-With-AI/">
+<meta property="og:title" content="Working with AI, on purpose">
+<meta property="og:description" content="How a six-person climate fintech can use AI in a way buyers can trust, the team can own and the climate can afford. A Leading Change project by Dawn Dank.">
+<meta property="og:image" content="https://dawntess03.github.io/Working-With-AI/img/social-preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Working with AI, on purpose, over a misty forest illustration">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/fonts/libre-franklin.css">
+<style>
+:root{color-scheme:light dark;
+  --forest:#364241;--forest-d:#28322F;--sage:#768F74;--leaf:#CCDFB5;--amber:#E9B949;
+  --bg:light-dark(#F6F8F3,#161D1C);--card:light-dark(#FFFFFF,#1F2928);--ink:light-dark(#1F2A28,#E7EDE4);
+  --muted:light-dark(#566461,#A7B4AE);--line:light-dark(#D7E0D2,#33413E);--tint:light-dark(#E9F0E1,#223029);
+  --green:light-dark(#4E6A48,#B5CC9C);--chip:light-dark(#EEF2EA,#26312F)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Libre Franklin",Arial,Helvetica,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:var(--green)}
+h1,h2,h3{line-height:1.08;margin:0;font-weight:700}
+h2{font-size:clamp(28px,3.6vw,44px);max-width:900px;letter-spacing:-.01em}
+h3{font-size:20px;line-height:1.25}
+p{margin:0 0 12px}
+.w{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(48px,6vw,96px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.band.alt{background:var(--card)}
+.band.dark{background:var(--forest);color:#EEF3EA}
+.band.dark a{color:var(--leaf)}
+.label{font-size:14px;font-weight:700;color:var(--green);margin:0 0 10px}
+.dark .label{color:var(--leaf)}
+.lead{font-size:clamp(17px,1.6vw,20px);max-width:760px;color:var(--muted);margin-top:16px}
+.dark .lead{color:#CFDBCB}
+.note{font-size:13.5px;color:var(--muted)}
+.dark .note{color:#B9C8B6}
+sup a{font-size:11px;text-decoration:none;font-weight:700;padding:0 1px}
+.scroll{overflow-x:auto}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--forest-d);color:#fff;display:flex;align-items:center;gap:20px;padding:0 max(5vw,16px);min-height:56px}
+nav b{flex:none;font-size:15px;font-weight:700;color:#fff}
+nav .scroll{display:flex;gap:4px;margin-left:auto}
+nav .scroll a{flex:none;color:#D9E4D4;text-decoration:none;font-size:14px;font-weight:500;padding:16px 10px}
+nav .scroll a:hover,nav .scroll a:focus-visible{color:#fff;text-decoration:underline;text-decoration-color:var(--leaf);text-underline-offset:6px}
+
+/* hero */
+header{position:relative;color:#fff;text-align:center;min-height:clamp(600px,88vh,900px);display:flex;flex-direction:column;justify-content:space-between;
+  background:linear-gradient(180deg,#364241 0%,rgba(54,66,65,.82) 34%,rgba(54,66,65,.42) 64%,rgba(40,50,47,.35) 100%),url(assets/img/forest.svg) center bottom/cover no-repeat;
+  padding:clamp(56px,9vh,110px) max(5vw,16px) 28px}
+header .top{max-width:960px;margin:0 auto}
+header .kick{font-size:15px;font-weight:500;color:var(--leaf);margin-bottom:18px}
+header h1{font-size:clamp(40px,6.4vw,76px);line-height:1.04;text-shadow:0 2px 28px rgba(20,28,26,.45)}
+header h1 span{display:inline-block;text-decoration:underline;text-decoration-color:var(--leaf);text-decoration-thickness:.07em;text-underline-offset:.16em}
+header .sub{font-size:clamp(17px,1.8vw,21px);max-width:760px;margin:24px auto 0;color:#E6EEE2;text-shadow:0 1px 14px rgba(20,28,26,.6)}
+header .by{margin-top:22px;font-size:15px;color:#D6E2D1}
+header .by b{color:#fff}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;max-width:1240px;margin:40px auto 0;width:100%}
+.fig{background:rgba(31,42,40,.62);border:1px solid rgba(204,223,181,.28);border-radius:14px;padding:16px 18px;text-align:left;backdrop-filter:blur(3px)}
+.fig b{display:block;font-size:34px;line-height:1;color:var(--leaf)}
+.fig span{display:block;font-size:14.5px;color:#E3EBDF;margin-top:8px;line-height:1.4}
+header .disc{font-size:13.5px;color:#D6E2D1;margin:18px auto 0;max-width:820px}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:36px}
+.stat{border-top:3px solid var(--sage);padding-top:14px}
+.stat b{display:block;font-size:clamp(40px,4.6vw,56px);line-height:1;letter-spacing:-.02em}
+.stat p{margin:10px 0 0;font-size:15.5px;color:var(--muted)}
+.stat.hot{border-color:var(--amber)}
+
+/* asks */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:28px}
+.asks{display:grid;gap:12px}
+.ask{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center;background:var(--forest);color:#fff;border-radius:16px;padding:18px 20px}
+.ask b{font-size:40px;line-height:1;color:var(--leaf)}
+.ask b small{display:block;font-size:14px;color:#D2DECD;font-weight:500;margin-top:4px}
+.ask p{margin:0;font-size:15.5px;color:#E6EEE2}
+.ask p strong{color:#fff;display:block;font-size:17px;margin-bottom:2px}
+.www{display:grid;gap:10px}
+.www div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.www b{display:block;font-size:15px;color:var(--green)}
+
+/* kit */
+.piece{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(22px,4vw,56px);align-items:center;padding:clamp(28px,4vw,48px) 0;border-top:1px solid var(--line)}
+.piece:first-of-type{border-top:0}
+.piece.flip .shot{order:2}
+.shot{border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:0 18px 50px rgba(31,42,40,.16);background:#fff}
+.piece h3{font-size:clamp(22px,2.4vw,30px);margin-bottom:12px}
+.piece .what{color:var(--muted)}
+.ev{background:var(--tint);border-radius:14px;padding:14px 18px;margin-top:16px;font-size:15px}
+.ev b{display:block;color:var(--green);font-size:14px;margin-bottom:4px}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--green);background:var(--chip);border-radius:999px;padding:3px 10px;margin-bottom:10px}
+.go{display:inline-flex;align-items:center;min-height:44px;margin:16px 10px 0 0;padding:10px 18px;border-radius:10px;background:var(--forest);color:#fff;font-weight:700;font-size:15.5px;text-decoration:none}
+.go:hover{background:#28322F}
+.go.ghost{background:none;color:var(--green);border:1.5px solid var(--line)}
+.go.ghost:hover{border-color:var(--sage)}
+
+/* bars */
+.bars{display:grid;gap:10px;margin-top:28px}
+.row{display:grid;grid-template-columns:minmax(120px,260px) minmax(0,1fr) 64px;gap:14px;align-items:center;font-size:15px}
+.row .lab{text-align:right}
+.trk{background:var(--chip);border-radius:8px;height:30px;overflow:hidden}
+.fill{height:100%;background:var(--forest);border-radius:8px}
+.dark .trk{background:rgba(255,255,255,.08)}.dark .fill{background:#9DB596}
+.fill.choice{background:var(--sage)}.fill.gap{background:var(--amber)}
+.row .v{font-weight:700}
+.hm{border-collapse:separate;border-spacing:4px;margin-top:22px;font-size:14px;min-width:760px;width:100%}
+.mult{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+.mult div{border-top:3px solid var(--amber);padding-top:12px}
+.mult b{display:block;font-size:clamp(36px,4vw,50px);line-height:1;color:#fff}
+.mult p{margin:8px 0 0;font-size:15px;color:#CFDBCB}
+.open{margin-top:16px;background:var(--tint);border-radius:16px;padding:16px 20px;font-size:15.5px}
+.open b{color:var(--green)}
+.hm th{font-weight:700;padding:6px 8px;text-align:center;font-size:13.5px;color:var(--muted)}
+.hm th:first-child,.hm td:first-child{text-align:left}
+.hm td{padding:8px;border-radius:8px;text-align:center}
+.hm td.y{background:#CCDFB5;color:#22301F;font-weight:700}
+.hm td.p{background:#F5E3AE;color:#4A3A08;font-weight:700}
+.hm td.n{background:var(--chip);color:var(--muted)}
+.hm td.t{font-weight:700}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:4px 18px;font-size:14px;color:var(--muted);margin-top:14px}
+
+/* footprint */
+.fp{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);margin-top:30px;align-items:start}
+.log{display:grid;gap:12px}
+.lr{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+.lr .t{display:flex;justify-content:space-between;gap:12px;font-size:15px}
+.lr .t span{color:#B9C8B6;font-size:13.5px}
+.lr .trk{height:22px}
+.lr .fill{background:#B5CC9C}.lr .fill.agent{background:var(--amber)}
+.axis{display:flex;justify-content:space-between;font-size:13px;color:#B9C8B6;margin-top:4px;padding-top:6px;border-top:1px solid rgba(255,255,255,.18)}
+.calc{background:var(--card);color:var(--ink);border-radius:18px;padding:22px}
+.calc h3{margin-bottom:4px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px}
+.presets button{font:inherit;font-size:15px;font-weight:500;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.presets button[aria-pressed=true]{background:var(--forest);border-color:var(--forest);color:#fff}
+.inp{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:8px 12px;align-items:center;font-size:15px}
+.inp label small{display:block;font-size:13px;color:var(--muted)}
+.inp input{font:inherit;font-size:16px;width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);text-align:right}
+:focus-visible{outline:3px solid var(--sage);outline-offset:2px}
+.out{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:18px 0 10px}
+.out div{background:var(--tint);border-radius:12px;padding:12px}
+.out b{display:block;font-size:26px;line-height:1.1}
+.out span{font-size:13.5px;color:var(--muted)}
+.split{display:flex;height:16px;border-radius:8px;overflow:hidden;background:var(--chip)}
+.split i{display:block;height:100%}
+
+/* change */
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:30px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;position:relative}
+.step:first-child{background:var(--tint)}
+.step b{display:block;font-size:19px;margin-bottom:6px}
+.step p{margin:0;font-size:15px;color:var(--muted)}
+.step small{display:block;margin-top:10px;font-size:13px;font-weight:700;color:var(--green)}
+.outcome{margin-top:14px;background:var(--forest);color:#fff;border-radius:16px;padding:20px 22px;font-size:clamp(17px,1.7vw,20px);font-weight:700}
+.theory{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:22px;font-size:15.5px;color:var(--muted)}
+.theory b{color:var(--ink)}
+
+/* plan */
+.plan{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px}
+.ph{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.ph .when{display:inline-block;font-size:14px;font-weight:700;background:var(--forest);color:#fff;border-radius:999px;padding:4px 12px;margin-bottom:12px}
+.ph:last-child{background:var(--forest);color:#fff;border-color:var(--forest)}
+.ph:last-child .when{background:var(--leaf);color:var(--forest)}
+.ph ul{margin:0;padding:0;list-style:none;display:grid;gap:10px;font-size:15px}
+.ph li span{display:block;font-size:13.5px;font-weight:700;color:var(--green)}
+.ph:last-child li span{color:var(--leaf)}
+
+/* lessons */
+.lessons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px}
+.lesson{border-radius:16px;padding:22px;background:rgba(255,255,255,.06);border:1px solid rgba(204,223,181,.22)}
+.lesson h3{color:var(--leaf);margin-bottom:8px}
+.lesson p{margin:0;color:#DCE6D8}
+
+/* sources */
+ol.src{columns:2 340px;column-gap:40px;font-size:14px;color:var(--muted);padding-left:22px;margin-top:22px}
+ol.src li{break-inside:avoid;margin:0 0 8px}
+footer{background:var(--forest-d);color:#C9D6C4;font-size:14px;padding:28px max(5vw,16px)}
+footer p{max-width:1240px;margin:0 auto 8px}
+footer i{color:#E3EBDF}
+
+@media (max-width:980px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.plan{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:820px){.two,.fp,.piece,.lessons{grid-template-columns:minmax(0,1fr)}.piece.flip .shot{order:0}.row{grid-template-columns:minmax(0,1fr) 56px}.row .lab{grid-column:1/-1;text-align:left}.ask{grid-template-columns:92px minmax(0,1fr)}.ask b{font-size:32px}}
+@media (max-width:560px){.steps,.plan{grid-template-columns:minmax(0,1fr)}.out{grid-template-columns:minmax(0,1fr)}nav b{display:none}nav .scroll{margin-left:0}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Sections">
+  <b>Working with AI, on purpose</b>
+  <div class="scroll">
+    <a href="#problem">Problem</a><a href="#approach">Approach</a><a href="#kit">The kit</a><a href="#benchmark">Benchmark</a><a href="#footprint">Footprint</a><a href="#change">Theory of change</a><a href="#plan">Plan</a><a href="#lessons">Lessons</a><a href="#sources">Sources</a><a href="ai-library/index.html">Live demo</a>
+  </div>
+</nav>
+
+<header>
+  <div class="top">
+    <div class="kick">A Leading Change project · Bard MBA · Fall 2026</div>
+    <h1><span>Working with AI,</span> <span>on purpose</span></h1>
+    <p class="sub">A hand-off kit that helps a six-person climate fintech use AI in a way buyers can trust, the team can own and the climate can afford, built to be adopted without a single meeting.</p>
+    <p class="by"><b>Dawn Dank</b> · prepared for the team at Investature · December 2026</p>
+  </div>
+  <div>
+    <div class="figs">
+      <div class="fig"><b>5</b><span>pieces in the kit, each ready to adopt, change or drop</span></div>
+      <div class="fig"><b>0</b><span>meetings needed: three small asks instead</span></div>
+      <div class="fig"><b>≈0.6 t</b><span>CO2e a year from the team's AI, estimated on assumed use; 99% from coding agents</span></div>
+      <div class="fig"><b>7</b><span>published AI policies benchmarked on nine elements</span></div>
+    </div>
+    <p class="disc">Independent student work. The kit pages shown here are portfolio versions with the company name removed; they are not the client's published policies.</p>
+  </div>
+</header>
+
+<section class="band" id="problem">
+  <div class="w">
+    <p class="label">The problem</p>
+    <h2>AI is everywhere at work, mostly unseen, and now audited</h2>
+    <p class="lead">Investature measures the emissions financed by 401(k) plans and helps employers and employees act on them. Its six-person team builds and runs the platform with AI. Buyers' security reviews now ask how AI touches their data, and a climate company has to be able to say what its own AI costs the climate.</p>
+    <div class="stats">
+      <div class="stat"><b>78%</b><p>of AI users bring their own AI tools to work, outside anything IT approved.<sup><a href="#s1">1</a></sup></p></div>
+      <div class="stat"><b>63%</b><p>of organizations in IBM's 2025 breach study had no policy to manage AI or detect unapproved AI.<sup><a href="#s2">2</a></sup></p></div>
+      <div class="stat"><b>2027</b><p>Proposed SOC 2 criteria add AI points of focus across 17 criteria, for audits starting on or after Dec 31, 2027.<sup><a href="#s3">3</a></sup></p></div>
+      <div class="stat hot"><b>+25%</b><p>Microsoft's emissions in fiscal 2025, a rise it attributes mainly to its AI data centers.<sup><a href="#s4">4</a></sup></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="approach">
+  <div class="w">
+    <p class="label">The approach</p>
+    <h2>Design for zero meetings</h2>
+    <div class="two">
+      <div>
+        <p>The original plan leaned on one-to-one interviews, a team workshop and a meeting with leadership. A six-person team at full stretch had no room for them. Nobody objected; the calendar did. The steps that needed no one else's time, the research and the building, all got done.</p>
+        <p>Through the SCARF lens, asking for more meetings would have cost the team autonomy and certainty rather than built support. So the hand-off was redesigned to be adopted in small pieces, on the team's own time, with every document finished rather than left for review.</p>
+        <div class="www">
+          <div><b>Why, unchanged</b>Use AI deliberately, explain it clearly and own its climate cost, so clients can trust the platform.</div>
+          <div><b>What, sharper</b>Start with a living AI inventory, then a policy, team norms, a client choice and an honest public page.</div>
+          <div><b>How, rebuilt</b>From facilitated sessions to a finished kit with three small asks.</div>
+        </div>
+      </div>
+      <div class="asks">
+        <div class="ask"><b>30<small>minutes</small></b><p><strong>Read and mark up</strong>The COO reads the policy, fills the highlighted blanks and names owners.</p></div>
+        <div class="ask"><b>10<small>minutes each</small></b><p><strong>Add and react</strong>Everyone adds the AI they use to the Library and marks each team agreement keep, change or drop.</p></div>
+        <div class="ask"><b>1<small>reply</small></b><p><strong>One decision</strong>The CEO picks how clients can keep their data out of AI, from a one-page options brief.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="kit">
+  <div class="w">
+    <p class="label">The kit</p>
+    <h2>Five pieces, each answering something larger companies already learned</h2>
+    <p class="lead">Every piece opens below in a portfolio version: the company name and people's names are removed, and everything else is as delivered.</p>
+
+    <article class="piece">
+      <div class="shot"><img src="img/library.jpg" alt="The AI Library app: a forest-green header with counts of entries, owners and reuses, and cards for each AI tool with its status, data class and owner." loading="lazy"></div>
+      <div>
+        <span class="tag">Use now</span>
+        <h3>AI Library</h3>
+        <p class="what">One page listing every AI tool, build, prompt and agent, with its owner and the data it touches. A "before you build" check finds similar work to reuse, a pain-points board shows what to fix, and a footprint tab turns AI's climate cost into a number. It doubles as the AI inventory that auditors and buyers ask for.</p>
+        <a class="go" href="ai-library/index.html">Try the live demo</a>
+        <div class="ev"><b>What larger organizations show</b>Spotify built Backstage, a catalog of every tool and its owner, to fight sprawl; more than 3,000 organizations have adopted it.<sup><a href="#s5">5</a></sup> US federal agencies published 2,133 AI uses in their 2024 inventories, up from 710 the year before.<sup><a href="#s6">6</a></sup> Moderna had 750 custom GPTs within two months of rollout.<sup><a href="#s7">7</a></sup></div>
+      </div>
+    </article>
+
+    <article class="piece flip">
+      <div class="shot"><img src="img/policy.jpg" alt="The AI Use Policy draft: a forest header, then seven rules on one page in numbered cards." loading="lazy"></div>
+      <div>
+        <span class="tag">Use now</span>
+        <h3>AI Use Policy v1.0</h3>
+        <p class="what">Seven rules on one page (a person owns every output; client data stays in approved tools; if it isn't in the Library it isn't approved; say only what's true), then data classes, roles, incident steps and a map to SOC 2 and the NIST AI Risk Management Framework.</p>
+        <a class="go" href="policy/ai-use-policy.html">Read the policy</a>
+        <div class="ev"><b>What larger organizations show</b>Where unapproved "shadow" AI was common, breaches cost USD 670,000 more on average.<sup><a href="#s2">2</a></sup> AWS, Anthropic and Microsoft 365 Copilot have certified their AI management systems under ISO/IEC 42001.<sup><a href="#s8">8</a></sup></div>
+      </div>
+    </article>
+
+    <article class="piece">
+      <div class="shot"><img src="img/agreements.jpg" alt="Team community agreements: eight cards such as 'We say when AI helped' and 'A person owns what ships', each with keep, change and drop boxes." loading="lazy"></div>
+      <div>
+        <span class="tag">For the team</span>
+        <h3>Team agreements</h3>
+        <p class="what">Eight norms written as starting points: we say when AI helped, a person owns what ships, client data stays home, we report mistakes without blame. Each person marks every card keep, change or drop on their own time; the COO merges the changes. The policy is leadership's side; the norms are the team's.</p>
+        <a class="go" href="team/community-agreements.html">Read the agreements</a><a class="go ghost" href="team/session-guide.html">Optional session guide</a>
+        <div class="ev"><b>What larger organizations show</b>Mandates from the top draw pushback: after Duolingo's "AI-first" memo in April 2025, its CEO said he had not given enough context.<sup><a href="#s9">9</a></sup> Only 39% of AI users had received AI training from their employer.<sup><a href="#s1">1</a></sup></div>
+      </div>
+    </article>
+
+    <article class="piece flip">
+      <div class="shot"><img src="img/optout.jpg" alt="Concept mockup of a client AI opt-out: an employer settings screen with an off switch for third-party AI processing and a history of changes." loading="lazy"></div>
+      <div>
+        <span class="tag">For the CEO's decision</span>
+        <h3>Client choice: options brief and opt-out mockup</h3>
+        <p class="what">A one-page brief weighs four options: disclose only; a self-serve opt-out (recommended); case by case; opt-in only. A concept mockup shows the recommendation working: an employer setting, a contract clause and a confirmation email that says exactly what changes.</p>
+        <a class="go" href="decisions/opt-out-options-brief.html">Read the options brief</a><a class="go ghost" href="responsible-ai/opt-out-mockup.html">See the mockup</a>
+        <div class="ev"><b>What larger organizations show</b>Zoom rewrote its AI terms within days of a backlash in 2023.<sup><a href="#s10">10</a></sup> Slack's email-only opt-out drew public criticism in 2024.<sup><a href="#s11">11</a></sup> LinkedIn stopped training on UK users' data after a default-on setting drew a backlash.<sup><a href="#s12">12</a></sup> Atlassian lets admins switch AI off for each app and does not train on customer data.<sup><a href="#s13">13</a></sup></div>
+      </div>
+    </article>
+
+    <article class="piece">
+      <div class="shot"><img src="img/responsible-ai.jpg" alt="Responsible AI page, portfolio version, under a 'not a live page' banner: a misty forest hero with the headline 'We use AI to do more with a small team. Here is exactly how.'" loading="lazy"></div>
+      <div>
+        <span class="tag">When it's true</span>
+        <h3>Responsible AI page and footprint</h3>
+        <p class="what">Draft page copy in the company's own voice: where AI is used, what it never does, how to opt out and what it costs the climate. It is staged: each claim goes live only once it is true and checkable, starting with a footprint measured from real usage.</p>
+        <a class="go" href="responsible-ai/index.html">See the page</a><a class="go ghost" href="#footprint">Footprint calculator</a>
+        <div class="ev"><b>What larger organizations show</b>Disclosure is becoming normal. Google published the energy of a median AI prompt in 2025,<sup><a href="#s14">14</a></sup> Mistral a full life-cycle study,<sup><a href="#s19">19</a></sup> and Salesforce and Hugging Face an AI Energy Score that rates models like appliances.<sup><a href="#s20">20</a></sup></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="band alt" id="benchmark">
+  <div class="w">
+    <p class="label">Benchmark</p>
+    <h2>Peers offer customers a choice; few measure AI's footprint</h2>
+    <p class="lead">I read the public AI pages of seven companies, from climate-data peers to large software firms, and scored nine elements: yes counts 1, partly 0.5.<sup><a href="#s24">24</a></sup></p>
+    <div class="bars" id="elBars"></div>
+    <div class="scroll"><table class="hm" id="hm"></table></div>
+    <div class="keys" id="keys"></div>
+    <p class="note" style="margin-top:14px">Pages read in December 2026; they may have changed since. Pages from Morningstar, Salesforce and Atlassian could not be read, so the sample is seven. A company's score reflects what its page says, not what it does.</p>
+  </div>
+</section>
+
+<section class="band dark" id="footprint">
+  <div class="w">
+    <p class="label">AI footprint</p>
+    <h2>One coding-agent session can use as much electricity as hundreds of chat prompts</h2>
+    <p class="lead">Published estimates of energy per use, on a log scale where each step is ten times the last. Chat prompts barely register; agents that read and rewrite code for many steps dominate.</p>
+    <div class="fp">
+      <div>
+        <div class="log" id="log"></div>
+        <div class="axis"><span>0.1 Wh</span><span>1 Wh</span><span>10 Wh</span><span>100 Wh</span><span>1 kWh</span><span>10 kWh</span></div>
+        <p class="note" style="margin-top:14px">Chat figures: Google measured, Epoch AI and OpenAI estimated.<sup><a href="#s14">14</a> <a href="#s15">15</a> <a href="#s16">16</a></sup> Agent figures are each one heavy user's own estimate, with wide ranges.<sup><a href="#s17">17</a> <a href="#s18">18</a></sup> None include model training, hardware or water.</p>
+        <div class="mult">
+          <div><b>138×</b><p>One median coding-agent session against a typical chat query, in Couch's estimate.<sup><a href="#s17">17</a></sup></p></div>
+          <div><b>≈600×</b><p>One typed prompt to a coding agent against a median chat prompt, in Hausfather's.<sup><a href="#s18">18</a></sup></p></div>
+        </div>
+      </div>
+      <div class="calc">
+        <h3>Estimate a small team's AI footprint</h3>
+        <p class="note" style="margin:0">Defaults describe a six-person team; change anything.</p>
+        <div class="presets" role="group" aria-label="Scenario">
+          <button type="button" data-p="low" aria-pressed="false">Light use</button>
+          <button type="button" data-p="mid" aria-pressed="true">Central estimate</button>
+          <button type="button" data-p="high" aria-pressed="false">Heavy use</button>
+        </div>
+        <div class="inp">
+          <label for="c-heavy">Heavy coding-agent users</label><input id="c-heavy" type="number" min="0" step="1" value="2">
+          <label for="c-kwh">Energy per heavy user, per working day<small>kWh; 1.3 (Couch) to about 4.8 (Hausfather)</small></label><input id="c-kwh" type="number" min="0" step="0.1" value="3">
+          <label for="c-light">Light agent users<small>each at 15% of a heavy user</small></label><input id="c-light" type="number" min="0" step="1" value="2">
+          <label for="c-people">People using chat assistants</label><input id="c-people" type="number" min="0" step="1" value="6">
+          <label for="c-prompts">Chat prompts per person per day</label><input id="c-prompts" type="number" min="0" step="1" value="40">
+          <label for="c-wh">Energy per chat prompt<small>Wh; 0.24 to 0.34</small></label><input id="c-wh" type="number" min="0" step="0.01" value="0.3">
+          <label for="c-grid">Grid emissions<small>kg CO2e per kWh; US average 0.35</small></label><input id="c-grid" type="number" min="0" step="0.01" value="0.35">
+        </div>
+        <div class="out" aria-live="polite">
+          <div><b id="o-kwh">–</b><span>kWh a year</span></div>
+          <div><b id="o-t">–</b><span>tonnes CO2e a year</span></div>
+          <div><b id="o-f">–</b><span>London–New York round trips, at about 1 t each</span></div>
+        </div>
+        <div class="split" id="split" role="img" aria-label="Share of energy by use"></div>
+        <p class="note" id="o-read" style="margin:8px 0 0"></p>
+        <p class="note" style="margin:8px 0 0">230 working days a year; grid factor from EPA eGRID2023.<sup><a href="#s21">21</a></sup> An estimate, not a measurement.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="change">
+  <div class="w">
+    <p class="label">Theory of change</p>
+    <h2>Visibility comes first, then rules, norms, choice and proof</h2>
+    <div class="steps">
+      <div class="step"><b>See it</b><p>The AI Library: every tool, build and owner in one place.</p><small>Answers: nobody can see all AI use</small></div>
+      <div class="step"><b>Set rules</b><p>AI Use Policy v1.0, mapped to SOC 2 and NIST.</p><small>Answers: buyers now audit AI</small></div>
+      <div class="step"><b>Share norms</b><p>Agreements the team writes in its own words.</p><small>Answers: time, not resistance</small></div>
+      <div class="step"><b>Offer choice</b><p>A self-serve opt-out for clients.</p><small>Answers: choice is expected</small></div>
+      <div class="step"><b>Prove it</b><p>A measured footprint and an honest public page.</p><small>Answers: measurement is rare</small></div>
+    </div>
+    <div class="outcome">So buyers clear AI questions faster, the team uses AI with confidence, and clients trust the platform, which moves more retirement savings toward a lower-carbon economy.</div>
+    <div class="theory">
+      <p><b>Meadows:</b> changing who can see what is a higher-leverage point than adding rules, so the inventory comes first; every later step depends on it.<sup><a href="#s23">23</a></sup></p>
+      <p><b>Kotter:</b> in a dual operating system, leadership approves the rules and the network of the whole team shapes the norms.<sup><a href="#s23">23</a></sup></p>
+      <p><b>Polarity:</b> AI's speed and its emissions are a tension to manage each quarter, not a problem solved once.<sup><a href="#s23">23</a></sup></p>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="plan">
+  <div class="w">
+    <p class="label">Implementation plan</p>
+    <h2>Who does what, and when</h2>
+    <div class="plan">
+      <div class="ph"><span class="when">January 2027</span><ul>
+        <li>Policy read, marked up and owners named<span>COO</span></li>
+        <li>AI tools and builds added to the Library<span>Everyone</span></li>
+        <li>Agreements marked keep, change or drop<span>Everyone; COO merges</span></li>
+        <li>Client opt-out option chosen by reply<span>CEO</span></li></ul></div>
+      <div class="ph"><span class="when">February to March</span><ul>
+        <li>Policy v1.0 approved<span>CEO</span></li>
+        <li>Standard answers to buyer AI questions<span>COO</span></li>
+        <li>Opt-out flag and order-form clause<span>CTO; COO</span></li>
+        <li>Footprint baseline from real usage data<span>Director, Climate Transition</span></li></ul></div>
+      <div class="ph"><span class="when">April to July</span><ul>
+        <li>First quarterly check; pulse survey re-run<span>COO</span></li>
+        <li>Responsible AI page goes live, claims checked<span>CEO approves</span></li>
+        <li>Six-month policy review<span>COO</span></li></ul></div>
+      <div class="ph"><span class="when">Dec 31, 2027</span><ul>
+        <li>New SOC 2 criteria apply to audits starting on or after this date<span>CTO; auditor</span></li>
+        <li>The Library serves as the AI inventory evidence<span>CTO</span></li></ul></div>
+    </div>
+    <p class="open"><b>Still open:</b> which AI tools are in use today and on which accounts; whether AI runs inside the product itself; real usage numbers to replace the footprint's assumptions; and which client choice the CEO picks.</p>
+  </div>
+</section>
+
+<section class="band dark" id="lessons">
+  <div class="w">
+    <p class="label">Lessons</p>
+    <h2>What I would tell another change leader</h2>
+    <div class="lessons">
+      <div class="lesson"><h3>Silence is data</h3><p>Before reading no reply as resistance, check capacity. Here every step that needed nobody's time got done; every step that needed a meeting stalled.</p></div>
+      <div class="lesson"><h3>Make the change light to carry</h3><p>Thirty minutes, ten minutes each and one reply is a change a busy team can adopt. A perfect plan that needs a workshop is not.</p></div>
+      <div class="lesson"><h3>Start with what you can see</h3><p>An inventory makes every later step possible: honest rules, quick answers for buyers, a working opt-out and a real footprint.</p></div>
+      <div class="lesson"><h3>Measure before you claim</h3><p>Few peers measure AI's footprint, and unmeasured claims risk greenwashing. For a climate company, a small, honest number is the stronger position.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="sources">
+  <div class="w">
+    <p class="label">Sources</p>
+    <h2>Where every figure comes from</h2>
+    <ol class="src">
+      <li id="s1">Microsoft and LinkedIn, <a href="https://news.microsoft.com/source/2024/05/08/microsoft-and-linkedin-release-the-2024-work-trend-index-on-the-state-of-ai-at-work/">2024 Work Trend Index</a>, May 2024.</li>
+      <li id="s2">IBM, <a href="https://newsroom.ibm.com/2025-07-30-ibm-report-13-of-organizations-reported-breaches-of-ai-models-or-applications,-97-of-which-reported-lacking-proper-ai-access-controls">Cost of a Data Breach Report 2025</a>, July 2025.</li>
+      <li id="s3">AICPA, proposed 2027 Trust Services Criteria, exposure draft, Oct 28, 2026 (comments due Jan 15, 2027); A-LIGN summary.</li>
+      <li id="s4">Bloomberg Law, <a href="https://news.bloomberglaw.com/artificial-intelligence/microsofts-emissions-surged-25-in-2025-during-data-center-boom">Microsoft's emissions surged 25% in 2025 during data center boom</a>, July 2026.</li>
+      <li id="s5">CNCF, <a href="https://www.cncf.io/blog/2024/11/15/internal-developer-platforms-at-scale-with-the-certified-backstage-associate-cba-certification/">Certified Backstage Associate announcement</a>, Nov 2024.</li>
+      <li id="s6">OMB, <a href="https://github.com/ombegov/2024-Federal-AI-Use-Case-Inventory">2024 Federal AI Use Case Inventory</a>; Center for Democracy &amp; Technology, <a href="https://cdt.org/insights/exploring-the-2024-federal-ai-inventories-key-improvements-trends-and-continued-inconsistencies/">analysis of the 2024 inventories</a>.</li>
+      <li id="s7">OpenAI, <a href="https://openai.com/index/moderna/">Moderna customer story</a>, 2024.</li>
+      <li id="s8"><a href="https://aws.amazon.com/blogs/machine-learning/aws-achieves-iso-iec-420012023-artificial-intelligence-management-system-accredited-certification">AWS</a> (Nov 2024), <a href="https://www.anthropic.com/news/anthropic-achieves-iso-42001-certification-for-responsible-ai">Anthropic</a> (Jan 2025) and <a href="https://techcommunity.microsoft.com/blog/Microsoft365CopilotBlog/microsoft-365-copilot-achieves-isoiec-420012023-certification/4397144">Microsoft</a> (Mar 2025) ISO/IEC 42001 announcements.</li>
+      <li id="s9">Fortune, <a href="https://fortune.com/2025/08/18/duolingo-ceo-admits-controversial-ai-memo-did-not-give-enough-context-insists-company-never-laid-off-full-time-employees/">Duolingo CEO admits controversial AI memo did not give enough context</a>, Aug 2025.</li>
+      <li id="s10">Engadget, <a href="https://www.engadget.com/zoom-reverses-policy-that-allowed-it-to-train-ai-on-customer-data-212230598.html">Zoom reverses policy that allowed it to train AI on customer data</a>, Aug 2023.</li>
+      <li id="s11">TechCrunch on Slack's AI privacy principles and email-only opt-out, May 2024.</li>
+      <li id="s12">TechCrunch, <a href="https://techcrunch.com/2024/09/18/linkedin-scraped-user-data-for-training-before-updating-its-terms-of-service">LinkedIn scraped user data for training before updating its terms</a>, Sept 2024; ITPro, <a href="https://www.itpro.com/security/data-protection/linkedin-backtracks-on-controversial-ai-training-rules-after-user-backlash">LinkedIn backtracks after user backlash</a>.</li>
+      <li id="s13">Atlassian, <a href="https://www.atlassian.com/trust/ai">AI trust page</a> and <a href="https://support.atlassian.com/rovo/kb/rovo-and-atlassian-intelligence-customer-data-is-not-used-for-ai-model/">note on model training</a>.</li>
+      <li id="s14">Google, <a href="https://cloud.google.com/blog/products/infrastructure/measuring-the-environmental-impact-of-ai-inference">Measuring the environmental impact of AI inference</a>, Aug 2025 (0.24 Wh per median Gemini Apps text prompt).</li>
+      <li id="s15">Epoch AI, <a href="https://epoch.ai/gradient-updates/how-much-energy-does-chatgpt-use">How much energy does ChatGPT use?</a>, Feb 2025 (about 0.3 Wh per typical GPT-4o query).</li>
+      <li id="s16">S. Altman, <a href="https://blog.samaltman.com/the-gentle-singularity">The Gentle Singularity</a>, June 2025 (0.34 Wh per average query).</li>
+      <li id="s17">S. P. Couch, <a href="https://www.simonpcouch.com/blog/2026-01-20-cc-impact/">Electricity use of AI coding agents</a>, Jan 2026 (41 Wh per median session; 1.3 kWh on a median day).</li>
+      <li id="s18">Z. Hausfather, <a href="https://www.theclimatebrink.com/p/the-real-energy-use-of-agentic-ai">The real energy use of agentic AI</a>, The Climate Brink, 2026 (about 170 kWh over eight weeks; 150 Wh per typed prompt; 0.6 kWh per median session).</li>
+      <li id="s19">Mistral AI, <a href="https://mistral.ai/news/our-contribution-to-a-global-environmental-standard-for-ai">Our contribution to a global environmental standard for AI</a>, July 2025.</li>
+      <li id="s20">Salesforce, <a href="https://www.salesforce.com/news/stories/ai-energy-score/">AI Energy Score</a>, Feb 2025, with Hugging Face, Cohere and Carnegie Mellon University.</li>
+      <li id="s21">US EPA, <a href="https://www.epa.gov/egrid/summary-data">eGRID2023 summary data</a> (US average 770.9 lb CO2e per MWh, about 0.35 kg per kWh).</li>
+      <li id="s22">NIST, AI Risk Management Framework 1.0, 2023 (GOVERN 1.6, AI system inventories).</li>
+      <li id="s23">D. Meadows, "Leverage Points," 1999; J. Kotter, <i>Accelerate</i>, 2014; D. Rock, "SCARF," 2008; B. Emerson and K. Lewis, <i>Navigating Polarities</i>, 2019.</li>
+      <li id="s24">Public AI pages of Mightybytes, World Resources Institute, Watershed, Slack, Notion, Sweep and Persefoni, read December 2026.</li>
+    </ol>
+  </div>
+</section>
+
+<footer>
+  <p>Independent student work for the Bard MBA course Leading Change, Fall 2026. Not affiliated with or endorsed by Investature; the kit pages are portfolio versions of proposals to its team, with the company name removed, and are not its published policies. Footprint figures are estimates with wide uncertainty.</p>
+  <p><i>Researched and drafted with help from an AI assistant (Claude, by Anthropic), then reviewed and edited by Dawn Dank.</i></p>
+</footer>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+
+/* Benchmark */
+const EL = ["Human oversight of output","No training on customer data","AI vendors named","Customer choice or opt-out","Environmental impact mentioned","AI footprint measured","Accuracy limits stated","Governance or certification","Data-handling specifics"];
+const CO = [["Mightybytes","YNYPYNYNP"],["WRI","YNNNYPYYN"],["Watershed","YPYYNNYNP"],["Slack","NPPYNNNNY"],["Notion","NYYYNNNYY"],["Sweep","YYNYYYNNN"],["Persefoni","PNNNNNYYN"]];
+const val = c => c === "Y" ? 1 : c === "P" ? .5 : 0;
+const fmt = n => (Math.round(n * 10) / 10).toString();
+const tot = EL.map((_, i) => CO.reduce((a, [, s]) => a + val(s[i]), 0));
+const order = EL.map((e, i) => i).sort((a, b) => tot[b] - tot[a]);
+$("elBars").innerHTML = order.map(i => {
+  const cls = i === 3 ? "choice" : i === 5 ? "gap" : "";
+  const lab = i === 3 || i === 5 ? `<b>${EL[i]}</b>` : EL[i];
+  return `<div class="row"><span class="lab">${lab}</span><div class="trk"><div class="fill ${cls}" style="width:${tot[i] / CO.length * 100}%"></div></div><span class="v">${fmt(tot[i])} of ${CO.length}</span></div>`;
+}).join("");
+const word = { Y: "Yes", P: "Partly", N: "No" };
+$("hm").innerHTML = `<thead><tr><th>Company</th>${EL.map((e, i) => `<th title="${e}">E${i + 1}</th>`).join("")}<th>Score</th></tr></thead><tbody>` +
+  CO.map(([n, s]) => `<tr><td><b>${n}</b></td>${[...s].map(c => `<td class="${c.toLowerCase()}">${word[c]}</td>`).join("")}<td class="t">${fmt([...s].reduce((a, c) => a + val(c), 0))}</td></tr>`).join("") + `</tbody>`;
+$("keys").innerHTML = EL.map((e, i) => `<span><b>E${i + 1}</b> ${e}</span>`).join("");
+
+/* Energy per use, log scale 0.1 Wh to 10 kWh */
+const USE = [["Gemini text prompt, median","Google, 2025",0.24,0],["GPT-4o query, typical","Epoch AI, 2025",0.3,0],["ChatGPT query, average","OpenAI, 2025",0.34,0],
+  ["Coding-agent session, median","Couch, 2026",41,1],["Coding-agent typed prompt","Hausfather, 2026",150,1],["Coding-agent session, median, heavier use","Hausfather, 2026",600,1],["Heavy agent user, average day","Hausfather, 2026",3000,1]];
+const lw = v => Math.max(2, Math.log10(v / 0.1) / 5 * 100);
+const wh = v => v >= 1000 ? fmt(v / 1000) + " kWh" : v + " Wh";
+$("log").innerHTML = USE.map(([n, s, v, a]) => `<div class="lr"><div class="t"><b>${n}</b><span>${s} · ${wh(v)}</span></div><div class="trk"><div class="fill ${a ? "agent" : ""}" style="width:${lw(v)}%"></div></div></div>`).join("");
+
+/* Calculator */
+const PRE = { low: { "c-kwh": 1.3, "c-wh": 0.24 }, mid: { "c-kwh": 3, "c-wh": 0.3 }, high: { "c-kwh": 4.8, "c-wh": 0.34 } };
+const ids = ["c-heavy","c-kwh","c-light","c-people","c-prompts","c-wh","c-grid"];
+const num = id => Math.max(0, parseFloat($(id).value) || 0);
+const nf = (n, d) => n.toLocaleString(undefined, { maximumFractionDigits: d, minimumFractionDigits: d });
+function calc() {
+  const days = 230, k = num("c-kwh");
+  const heavy = num("c-heavy") * k * days, light = num("c-light") * k * .15 * days;
+  const chat = num("c-people") * num("c-prompts") * num("c-wh") / 1000 * days;
+  const kwh = heavy + light + chat, t = kwh * num("c-grid") / 1000;
+  $("o-kwh").textContent = nf(kwh, 0);
+  $("o-t").textContent = nf(t, 2);
+  $("o-f").textContent = nf(t, 1);
+  const pct = v => kwh ? v / kwh * 100 : 0;
+  $("split").innerHTML = `<i style="width:${pct(heavy + light)}%;background:var(--forest)"></i><i style="width:${pct(chat)}%;background:var(--leaf)"></i>`;
+  $("o-read").textContent = `Coding agents are ${nf(pct(heavy + light), 0)}% of this estimate and chat is ${nf(pct(chat), 1)}%. The lever is fewer, better-aimed agent runs, which "search before you build" supports.`;
+}
+function preset(p) {
+  for (const [id, v] of Object.entries(PRE[p])) $(id).value = v;
+  document.querySelectorAll(".presets button").forEach(b => b.setAttribute("aria-pressed", b.dataset.p === p));
+  calc();
+}
+document.querySelectorAll(".presets button").forEach(b => b.addEventListener("click", () => preset(b.dataset.p)));
+ids.forEach(id => $(id).addEventListener("input", () => { document.querySelectorAll(".presets button").forEach(b => b.setAttribute("aria-pressed", "false")); calc(); }));
+calc();
+}
+</script>
+</body>
+</html>
