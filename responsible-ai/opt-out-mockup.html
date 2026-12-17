@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Concept mockup · Client AI choice (Option B)</title>
+<link href="../assets/fonts/libre-franklin.css" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+body{background:#E9EDE7;font-size:15px}
+.wrap{max-width:1180px;margin:0 auto;padding:36px 28px 60px}
+.intro{display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:end;margin-bottom:26px}
+.intro h1{font-size:36px;line-height:1.15;margin:8px 0 10px}
+.intro p{margin:0;font-size:16px}
+.legend{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14px}
+.frame{background:#fff;border-radius:16px;box-shadow:0 10px 40px rgba(31,42,40,.14);overflow:hidden;margin-bottom:30px}
+.frame .label{display:flex;align-items:center;gap:10px;padding:10px 16px;background:#2A3433;color:#D8E4D2;font-size:13px}
+.frame .label b{color:#fff}
+.dots{display:flex;gap:6px}.dots i{width:10px;height:10px;border-radius:50%;background:#56615F;display:block}
+/* app */
+.app{display:grid;grid-template-columns:230px 1fr;min-height:560px}
+.side{background:var(--forest);color:#D8E4D2;padding:20px 16px;font-size:14px}
+.side .w{color:#fff;letter-spacing:.14em;font-weight:600;margin-bottom:22px}
+.side div.i{padding:9px 12px;border-radius:8px;margin:2px 0}
+.side div.i.on{background:rgba(204,223,181,.16);color:#fff;font-weight:600}
+.main{padding:26px 32px;background:#FBFCFA}
+.crumb{font-size:13px;color:var(--muted)}
+.main h2{font-size:26px;margin:6px 0 4px}
+.main .sub{color:var(--muted);margin:0 0 20px}
+.setting{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-bottom:16px}
+.row{display:flex;justify-content:space-between;gap:20px;align-items:flex-start}
+.row h3{margin:0 0 4px;font-size:18px}
+.row p{margin:0;color:#3C4846}
+.switch{flex:none;width:58px;height:32px;border-radius:999px;background:#C9D1C6;position:relative;margin-top:4px}
+.switch::after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.switch.on{background:var(--sage)}.switch.on::after{left:30px}
+.state{font-size:12px;font-weight:700;text-align:center;margin-top:4px;color:var(--muted)}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.cols3 div{background:var(--mist);border-radius:10px;padding:12px 14px;font-size:14px}
+.cols3 b{display:block;margin-bottom:4px;color:var(--ink)}
+.status{display:flex;gap:10px;align-items:center;background:var(--leaf-l);border:1px solid #C6D9B2;color:#2F4A2C;border-radius:10px;padding:10px 14px;font-size:14px;margin-top:14px}
+.hist{font-size:13px;color:var(--muted);margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.hist div{margin:3px 0}
+/* doc + email */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.paper{padding:30px 34px;font-size:14.5px;line-height:1.6;color:var(--ink)}
+.paper h3{margin:0 0 4px;font-size:17px}
+.paper .small{font-size:12.5px;color:var(--muted)}
+.choice{border:1px solid var(--ink);border-radius:6px;padding:12px 14px;margin:12px 0}
+.choice div{display:flex;gap:10px;margin:6px 0}
+.box{flex:none;width:16px;height:16px;border:1.5px solid var(--ink);border-radius:3px;margin-top:3px;display:grid;place-items:center;font-size:12px;font-weight:700}
+.mail{padding:0}
+.mail .head{padding:16px 22px;border-bottom:1px solid var(--line);font-size:13.5px;color:var(--muted)}
+.mail .head b{color:var(--ink)}
+.mail .body{padding:22px 26px;font-size:15px}
+.mail .body ol{padding-left:20px}
+.callout{background:var(--amber-l);border:1px solid #EBD9A0;border-radius:12px;padding:14px 18px;color:#4A3A08;font-size:14.5px}
+</style>
+</head>
+<body>
+<div class="draftbar"><b>CONCEPT MOCKUP · PORTFOLIO VERSION.</b> Illustrates Option B from the client-choice options brief, proposed by Dawn Dank (Bard MBA) for a climate fintech client. Company name removed; not a live product. <a href="../index.html" style="color:inherit;font-weight:700">Back to the case study</a></div>
+<div class="wrap">
+
+<div class="intro">
+  <div>
+    <div class="eyebrow">Client choice, Option B</div>
+    <h1>What a clear AI opt-out could look like</h1>
+    <p>Three touchpoints carry one decision: a setting the employer controls, a line in the contract, and a confirmation that says exactly what happens next. The design avoids the trap Slack fell into in 2024, when customers learned they could opt out of AI training only by emailing the company.</p>
+  </div>
+  <div class="legend"><b>Design rules</b><br>1. Off is one click, no penalty, no price change.<br>2. It says what changes and what doesn't.<br>3. Every change is logged for audit.<br>4. The company confirms in writing.</div>
+</div>
+
+<div class="frame">
+  <div class="label"><span class="dots"><i></i><i></i><i></i></span><b>1 · Employer account</b> · Settings › AI and data</div>
+  <div class="app">
+    <div class="side">
+      <div class="w"><span style="border:1.5px dashed rgba(255,255,255,.55);padding:3px 12px;border-radius:6px;display:inline-block">COMPANY</span></div>
+      <div class="i">Plan overview</div><div class="i">Fund lineup</div><div class="i">Reports</div><div class="i">Employee rollout</div><div class="i on">Settings</div>
+      <div style="margin-top:26px;font-size:12.5px;opacity:.8">Example Co. retirement plan<br>Plan admin view</div>
+    </div>
+    <div class="main">
+      <div class="crumb">Settings › AI and data</div>
+      <h2>AI and your plan data</h2>
+      <p class="sub">You decide whether third-party AI models may process your plan data. Your results and price are the same either way.</p>
+
+      <div class="setting">
+        <div class="row">
+          <div><h3>Allow third-party AI models to process our plan data</h3><p>For example, to read a lineup file you upload or to draft a plain-language summary of your report. A person reviews every output.</p></div>
+          <div><div class="switch" role="img" aria-label="Switch, off"></div><div class="state">OFF</div></div>
+        </div>
+        <div class="cols3">
+          <div><b>When this is off</b>People and non-AI tools handle your lineup, files and report drafts.</div>
+          <div><b>What doesn't change</b>Your emissions results, our methods, your fees, and the tools your employees use.</div>
+          <div><b>What never happens</b>Your data is never used to train AI models, whatever this setting says.</div>
+        </div>
+        <div class="status">✓ Opt-out confirmed. We route your plan data outside AI tools from Jan 14.</div>
+        <div class="hist"><div><b>History</b></div><div>Jan 9 · Turned off by Plan administrator (benefits team)</div><div>Jan 12 · Confirmed by the company (policy owner); routing checked</div></div>
+      </div>
+
+      <div class="setting">
+        <div class="row">
+          <div><h3>Tell us when AI tools change</h3><p>Email the plan admin when we add or change an AI tool that could touch client data.</p></div>
+          <div><div class="switch on" role="img" aria-label="Switch, on"></div><div class="state">ON</div></div>
+        </div>
+      </div>
+      <p style="font-size:14px;color:var(--muted)">See the full list of AI tools that may touch client data, and our AI Use Policy, on the Responsible AI page.</p>
+    </div>
+  </div>
+</div>
+
+<div class="two">
+  <div class="frame">
+    <div class="label"><span class="dots"><i></i><i></i><i></i></span><b>2 · Order form</b> · AI processing election</div>
+    <div class="paper">
+      <h3>Section 7. Use of artificial intelligence</h3>
+      <p class="small">Suggested wording for counsel to review.</p>
+      <p>7.1 Provider uses AI tools as described in its AI Use Policy and on its Responsible AI page. A person reviews AI output before it is delivered to Client. Provider does not use Client Data to train AI models.</p>
+      <p>7.2 <b>Client election.</b> Client may change this election at any time in its account settings or by written notice; Provider will implement the change within five (5) business days and confirm it in writing. The election does not change fees or deliverables.</p>
+      <div class="choice">
+        <div><span class="box"></span><span>Client permits processing of Client Data by third-party AI tools that Provider has approved for client data.</span></div>
+        <div><span class="box"></span><span>Client opts out: Client Data will not be processed by third-party AI tools.</span></div>
+      </div>
+      <p>7.3 Provider will give Client at least thirty (30) days' notice before adding a third-party AI tool that may process Client Data.</p>
+    </div>
+  </div>
+  <div class="frame mail">
+    <div class="label"><span class="dots"><i></i><i></i><i></i></span><b>3 · Confirmation email</b></div>
+    <div class="head"><b>From:</b> Your plan provider &nbsp;·&nbsp; <b>To:</b> Plan administrator<br><b>Subject:</b> Your AI preference is confirmed</div>
+    <div class="body">
+      <p>Hello,</p>
+      <p>You've opted your plan data out of third-party AI processing. Here is what happens next:</p>
+      <ol>
+        <li><b>By January 14,</b> we route your lineup, files and report drafts to people and non-AI tools.</li>
+        <li>Your next report arrives on the usual schedule, with the same methods and fees.</li>
+        <li>We record the change in our AI inventory so it can be checked in an audit.</li>
+      </ol>
+      <p>You can switch it back any time in Settings › AI and data. Questions? Reply to this email and a person will answer.</p>
+      <p>The client services team</p>
+    </div>
+  </div>
+</div>
+
+<div class="callout"><b>Behind the scenes:</b> each client record carries one flag, <i>AI processing: allowed / opted out</i>. Any AI Library entry that touches client data must check that flag before it runs. The flag, the history and the AI Library together are the audit evidence. Dates and names on this page are illustrative.</div>
+
+</div>
+</body>
+</html>
