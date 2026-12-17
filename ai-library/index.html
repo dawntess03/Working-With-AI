@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AI Library demo · Dawn Dank</title>
+<link href="../assets/fonts/libre-franklin.css" rel="stylesheet">
+<style>
+:root{
+  --forest:#364241; --ink:#1F2A28; --sage:#768F74; --sage-d:#5C7559; --leaf:#CCDFB5; --leaf-l:#E6EFDB;
+  --mist:#F2F5F0; --paper:#FBFCFA; --line:#DCE4D8; --muted:#5E6B68;
+  --amber:#E9B949; --amber-l:#FBF0CF; --clay:#A8492E; --clay-l:#F6E1D9; --sky:#3F6E8C; --sky-l:#E1ECF3;
+  --r:14px; --shadow:0 1px 2px rgba(31,42,40,.06),0 6px 18px rgba(31,42,40,.06);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font:15px/1.55 "Libre Franklin",Arial,Helvetica,sans-serif;color:var(--ink);background:var(--mist)}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--sage-d)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+/* top */
+.top{background:var(--forest);color:#fff}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:18px;padding-bottom:18px}
+.brand{display:flex;align-items:center;gap:14px}
+.mark{width:34px;height:34px;border-radius:9px;background:var(--leaf);display:grid;place-items:center}
+.mark svg{width:20px;height:20px}
+.brand b{letter-spacing:.18em;font-weight:600;font-size:14px}
+.brand span{display:block;font-size:22px;font-weight:700;letter-spacing:0;line-height:1.1}
+.top-actions{display:flex;gap:10px;flex-wrap:wrap}
+.btn{white-space:nowrap;border:1px solid transparent;border-radius:10px;padding:9px 14px;font-weight:600;cursor:pointer;background:var(--sage);color:#fff;font-size:14px}
+.btn:hover{background:var(--sage-d)}
+.btn.ghost{background:transparent;border-color:rgba(255,255,255,.35);color:#fff}
+.btn.ghost:hover{background:rgba(255,255,255,.08)}
+.btn.light{background:#fff;color:var(--ink);border-color:var(--line)}
+.btn.light:hover{background:var(--mist)}
+.btn.small{padding:6px 10px;font-size:13px;border-radius:8px}
+.note{background:var(--amber-l);border-bottom:1px solid #EBD9A0;color:#5B4708;font-size:13.5px}
+.note .wrap{padding-top:10px;padding-bottom:10px}
+/* hero */
+.hero{background:linear-gradient(90deg,rgba(54,66,65,.98) 0%,rgba(54,66,65,.9) 48%,rgba(54,66,65,.55) 100%),url(../assets/img/forest.svg) center 78%/cover no-repeat;color:#fff;padding:6px 0 34px}
+.hero h1{font-size:34px;line-height:1.15;margin:10px 0 8px;max-width:820px}
+.hero p{margin:0;color:#D5E2CF;max-width:780px;font-size:16px}
+.stats{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:22px}
+.stat{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:12px 14px}
+.stat b{display:block;font-size:28px;line-height:1.1}
+.stat span{font-size:12.5px;color:#CBD9C5}
+.stat.warn b{color:var(--amber)}
+/* tabs */
+.tabs{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:4px;overflow-x:auto}
+.tab{padding:14px 16px;border:0;background:none;cursor:pointer;font-weight:600;color:var(--muted);border-bottom:3px solid transparent;white-space:nowrap}
+.tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--sage)}
+main{padding:26px 0 60px}
+.panel{display:none}.panel.on{display:block}
+h2{font-size:24px;margin:0 0 6px}
+.lede{color:var(--muted);margin:0 0 18px;max-width:820px}
+/* filters */
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.filters input,.filters select{background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+.filters input{flex:1;min-width:220px}
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px 16px 14px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px}
+.card-top{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.chip{font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--mist);color:var(--ink);border:1px solid var(--line)}
+.chip.example{background:var(--amber-l);border-color:#EBD9A0;color:#5B4708}
+.st-Approved{background:var(--leaf-l);border-color:#BFD5A9;color:#2F4A2C}
+.st-Pilot{background:var(--sky-l);border-color:#BCD2E2;color:#24465C}
+.st-Proposed{background:#fff;border-style:dashed}
+.st-Not-allowed{background:var(--clay-l);border-color:#E6BCAD;color:#7A2F1B}
+.st-Retired{background:#EEE;color:#555}
+.card h3{margin:0;font-size:17px;line-height:1.3}
+.card p.desc{margin:0;color:#3C4846;font-size:14px}
+.meta{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:13px;color:var(--muted)}
+.meta b{color:var(--ink);font-weight:600}
+.flag{font-size:13px;border-radius:10px;padding:8px 10px;background:var(--clay-l);color:#7A2F1B;border:1px solid #E6BCAD}
+.flag.amber{background:var(--amber-l);color:#5B4708;border-color:#EBD9A0}
+.card-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-top:auto;padding-top:6px;border-top:1px solid var(--line)}
+.owner{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.av{width:28px;height:28px;border-radius:50%;background:var(--forest);color:#fff;display:grid;place-items:center;font-size:11px;font-weight:700}
+.reuse{white-space:nowrap;font-size:13px;color:var(--sage-d);font-weight:600}
+.empty{background:#fff;border:1px dashed var(--line);border-radius:var(--r);padding:28px;text-align:center;color:var(--muted)}
+/* build check */
+.two{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:start}
+.box{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--shadow)}
+.box h3{margin:0 0 8px;font-size:18px}
+textarea,.form input,.form select{width:100%;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+textarea{min-height:110px;resize:vertical}
+.match{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px;display:flex;gap:12px;align-items:flex-start;background:var(--paper)}
+.score{min-width:52px;text-align:center;font-weight:700;font-size:18px;color:var(--sage-d)}
+.score small{display:block;font-size:11px;color:var(--muted);font-weight:600}
+.verdict{border-radius:12px;padding:12px 14px;margin-top:12px;font-weight:600}
+.verdict.reuse{background:var(--leaf-l);color:#2F4A2C}
+.verdict.new{background:var(--sky-l);color:#24465C}
+ol.steps{padding-left:20px;margin:8px 0 0}
+ol.steps li{margin:6px 0}
+/* pain */
+.pain{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.col h3{font-size:15px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.dot{width:10px;height:10px;border-radius:50%}
+.pcard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;font-size:14px}
+.pcard .src{font-size:12.5px;color:var(--muted);margin-top:6px}
+/* footprint */
+.fp{display:grid;grid-template-columns:.95fr 1.05fr;gap:22px;align-items:start}
+.inputs{display:grid;grid-template-columns:1fr 120px;gap:10px 14px;align-items:center;font-size:14px}
+.inputs input{width:100%;background:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 9px;text-align:right}
+.inputs label small{display:block;color:var(--muted);font-size:12px}
+.big{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.big div{background:var(--mist);border-radius:12px;padding:12px}
+.big b{display:block;font-size:26px;line-height:1.1}
+.big span{font-size:12.5px;color:var(--muted)}
+.bar{display:flex;height:34px;border-radius:9px;overflow:hidden;background:var(--mist);margin:8px 0 6px}
+.bar div{height:100%}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.sources{font-size:12.5px;color:var(--muted);margin-top:14px}
+.sources li{margin:3px 0}
+/* how */
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:22px}
+.rule{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow)}
+.rule .n{width:34px;height:34px;border-radius:50%;background:var(--leaf);display:grid;place-items:center;font-weight:700;color:var(--forest);margin-bottom:10px}
+.rule h3{margin:0 0 6px;font-size:17px}
+.rule p{margin:0;font-size:14px;color:#3C4846}
+table.map{width:100%;border-collapse:collapse;font-size:14px;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+table.map th,table.map td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.map th{background:var(--mist);font-size:13px}
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(31,42,40,.45);display:none;z-index:20}
+.scrim.on{display:block}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(560px,100%);background:var(--paper);z-index:21;transform:translateX(100%);transition:transform .2s ease;display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.drawer header{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.drawer header h3{margin:0}
+.form{padding:18px 22px;overflow:auto;display:grid;gap:12px}
+.form label{font-size:13px;font-weight:600;display:grid;gap:5px}
+.form .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form .hint{font-weight:400;color:var(--muted);font-size:12.5px}
+.drawer footer{padding:14px 22px;border-top:1px solid var(--line);display:flex;gap:10px;justify-content:flex-end}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .2s;z-index:30;pointer-events:none}
+.toast.on{opacity:1}
+footer.page{border-top:1px solid var(--line);background:var(--paper);font-size:12.5px;color:var(--muted)}
+footer.page .wrap{padding-top:16px;padding-bottom:22px}
+@media (max-width:900px){.stats{grid-template-columns:repeat(3,1fr)}.two,.fp,.pain,.rules{grid-template-columns:1fr}}
+@media print{.tabs,.top-actions,.note,.drawer,.scrim{display:none}.panel{display:block!important;break-before:page}}
+</style>
+</head>
+<body>
+
+<div class="top"><div class="wrap">
+  <div class="brand">
+    <div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#364241" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5a1 1 0 0 1 1-1h3v15"/><path d="M8 4h3v15"/><path d="M13.5 5.2l2.9-.8 3.6 13.7-2.9.8z"/><path d="M3 20h18"/></svg></div>
+    <div><b>LIVE DEMO</b><span>AI Library</span></div>
+  </div>
+  <div class="top-actions">
+    <button class="btn" id="addBtn">+ Add an entry</button>
+    <button class="btn ghost" id="exportBtn" title="Download the library as JSON">Export JSON</button>
+    <label class="btn ghost" title="Load a JSON file exported from this page">Import JSON<input type="file" id="importFile" accept="application/json" hidden></label>
+  </div>
+</div></div>
+
+<div class="note"><div class="wrap"><b>Live demo.</b> Built by Dawn Dank (Bard MBA, Leading Change) for a six-person climate fintech. Entries tagged <b>EXAMPLE</b> are illustrations, not a record of any company's tools. Try adding one: changes stay in your browser only, and "Reset to examples" restores the start. <a href="../index.html" style="color:inherit;font-weight:700">Back to the case study</a></div></div>
+
+<section class="hero"><div class="wrap">
+  <h1>Everything we build or use with AI, in one place</h1>
+  <p>Search before you build, add what you make, and see who owns what. It doubles as the team's AI inventory for SOC 2 and buyer security reviews.</p>
+  <div class="stats" id="stats"></div>
+</div></section>
+
+<nav class="tabs" aria-label="Sections"><div class="wrap" role="tablist">
+  <button class="tab" role="tab" data-tab="library" aria-selected="true">Library</button>
+  <button class="tab" role="tab" data-tab="check" aria-selected="false">Before you build</button>
+  <button class="tab" role="tab" data-tab="pain" aria-selected="false">Pain points</button>
+  <button class="tab" role="tab" data-tab="footprint" aria-selected="false">Footprint</button>
+  <button class="tab" role="tab" data-tab="how" aria-selected="false">How this works</button>
+</div></nav>
+
+<main><div class="wrap">
+
+<!-- LIBRARY -->
+<section class="panel on" id="p-library" role="tabpanel">
+  <div class="filters">
+    <input id="q" type="search" placeholder="Search names, purposes, tags, owners…" aria-label="Search the library">
+    <select id="fType" aria-label="Filter by kind"><option value="">All kinds</option></select>
+    <select id="fStatus" aria-label="Filter by status"><option value="">All statuses</option></select>
+    <select id="fData" aria-label="Filter by data class"><option value="">All data classes</option></select>
+    <button class="btn light small" id="resetBtn" title="Restore the starter examples">Reset to examples</button>
+  </div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<!-- BUILD CHECK -->
+<section class="panel" id="p-check" role="tabpanel">
+  <h2>Before you build</h2>
+  <p class="lede">Describe what you are about to build. The page looks for anything similar already in the Library, so you can reuse it or talk to its owner first. Reusing saves your time, and skips agent runs that use energy.</p>
+  <div class="two">
+    <div class="box">
+      <h3>What do you want to build?</h3>
+      <textarea id="idea" placeholder="Example: a script that reads a plan's fund lineup from a recordkeeper PDF and maps each fund to its category"></textarea>
+      <div style="display:flex;gap:10px;margin-top:10px"><button class="btn" id="checkBtn">Check the Library</button><button class="btn light" id="proposeBtn" disabled>Add as Proposed</button></div>
+      <div id="verdict"></div>
+      <div id="matches"></div>
+    </div>
+    <div class="box">
+      <h3>The two-minute habit</h3>
+      <ol class="steps">
+        <li><b>Search here first.</b> A close match means a conversation, not a rebuild.</li>
+        <li><b>Building something new?</b> Add it as <i>Proposed</i> so nobody else starts the same thing.</li>
+        <li><b>Shipped it?</b> Change it to <i>Pilot</i> or <i>Approved</i>, name the owner and the data it touches.</li>
+        <li><b>Used someone else's?</b> Press <i>I reused this</i>. It shows what's worth maintaining.</li>
+      </ol>
+      <p class="lede" style="margin-top:14px;font-size:13.5px">Matching here is simple word overlap, not AI, so it runs instantly and sends nothing anywhere.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PAIN -->
+<section class="panel" id="p-pain" role="tabpanel">
+  <h2>Pain points</h2>
+  <p class="lede">Where AI tools or builds slow us down, break or worry us. This is the team's shared list for deciding what to fix, replace or retire. On a team of six, nothing here is truly anonymous, so write it as you would say it in the room.</p>
+  <div class="box" style="margin-bottom:18px">
+    <div class="form" style="padding:0;grid-template-columns:1.2fr 2fr .8fr auto;align-items:end;display:grid;gap:12px">
+      <label>About<select id="pEntry"></select></label>
+      <label>What's hard<input id="pText" placeholder="Example: breaks on scanned PDFs, so I fix rows by hand"></label>
+      <label>How much it hurts<select id="pSev"><option>High</option><option selected>Medium</option><option>Low</option></select></label>
+      <button class="btn" id="pAdd">Add</button>
+    </div>
+  </div>
+  <div class="pain" id="painCols"></div>
+</section>
+
+<!-- FOOTPRINT -->
+<section class="panel" id="p-footprint" role="tabpanel">
+  <h2>Our AI footprint, estimated</h2>
+  <p class="lede">A first estimate of the electricity and emissions behind the team's AI use, so the climate position rests on a number. Change any input. Replace the defaults with real usage from the vendors' admin dashboards once they are available.</p>
+  <div class="fp">
+    <div class="box">
+      <h3>Inputs</h3>
+      <div class="inputs" id="fpInputs"></div>
+    </div>
+    <div class="box">
+      <h3>Result (per year)</h3>
+      <div class="big" id="fpBig"></div>
+      <div class="bar" id="fpBar" role="img" aria-label="Share of estimated energy by use"></div>
+      <div class="legend"><span><i style="background:var(--forest)"></i>Coding agents</span><span><i style="background:var(--sage)"></i>Light agent use</span><span><i style="background:var(--leaf)"></i>Chat prompts</span></div>
+      <p id="fpRead" style="margin:14px 0 0;font-size:14.5px"></p>
+      <div class="flag amber" style="margin-top:14px"><b>Reuse dividend:</b> <span id="fpReuse"></span></div>
+      <ul class="sources">
+        <li>Chat prompt: Google measured 0.24 Wh for a median Gemini Apps text prompt (Aug 2025); Epoch AI estimated about 0.3 Wh for a typical GPT-4o query (Feb 2025); OpenAI's CEO cited 0.34 Wh for an average ChatGPT query (Jun 2025). The default, 0.3 Wh, sits between them.</li>
+        <li>Coding agents: Simon P. Couch estimated about 1.3 kWh on a median day of his Claude Code use, or 41 Wh per median session (Jan 2026). Climate scientist Zeke Hausfather estimated about 170 kWh over eight weeks of heavier use (range 70 to 330): about 3 kWh a day and 150 Wh per typed prompt, roughly 600 times a median chat prompt (The Climate Brink, 2026). The default, 3 kWh per working day, sits between the two. Both describe one heavy user each, so treat them as indicative.</li>
+        <li>Grid factor: US average of 0.35 kg CO2e per kWh (EPA eGRID2023, 770.9 lb CO2e per MWh). Providers' actual grid mix varies.</li>
+        <li>Flight comparison: one tonne is roughly one London to New York round trip, the client's own rule of thumb.</li>
+        <li>Not included: model training, hardware manufacturing and water. Mistral's 2025 life-cycle study of its Large 2 model, done with France's environment agency (ADEME), counts these too: 1.14 g CO2e for a 400-token reply.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section class="panel" id="p-how" role="tabpanel">
+  <h2>How this works</h2>
+  <p class="lede">Three habits keep the Library useful without adding meetings.</p>
+  <div class="rules">
+    <div class="rule"><div class="n">1</div><h3>Search before you build</h3><p>Two minutes here can save days of building, and the agent runs that come with it.</p></div>
+    <div class="rule"><div class="n">2</div><h3>Add what you make</h3><p>Any tool you sign up for, and any script, prompt, skill or agent the team will reuse. Name an owner and the data it touches.</p></div>
+    <div class="rule"><div class="n">3</div><h3>Review twice a year</h3><p>The policy owner checks entries marked <i>Review due</i>, retires what nobody uses and confirms account settings.</p></div>
+  </div>
+  <h3 style="margin:0 0 10px">Why it matters beyond tidiness</h3>
+  <table class="map">
+    <tr><th style="width:24%">Need</th><th>How the Library helps</th><th style="width:30%">Reference</th></tr>
+    <tr><td>SOC 2 and buyer reviews</td><td>A current list of AI tools, owners, data access and account controls, ready to hand to an auditor or a buyer's security team.</td><td>Proposed 2027 SOC 2 criteria: restricting unsanctioned AI tools (CC5.3), evaluating third-party AI (CC8.1)</td></tr>
+    <tr><td>Risk management</td><td>Can't govern what we can't see. The inventory is the starting point.</td><td>NIST AI RMF, GOVERN 1.6: mechanisms to inventory AI systems. US federal agencies listed 2,133 AI uses in their 2024 inventories, up from 710 in 2023 (OMB)</td></tr>
+    <tr><td>Tools nobody approved</td><td>People already bring their own AI to work. A shared list brings it into view without blame.</td><td>78% of AI users bring their own tools (Microsoft and LinkedIn Work Trend Index, 2024). Shadow AI played a part in 20% of breaches studied; where it was high, breaches cost USD 670,000 more (IBM, 2025)</td></tr>
+    <tr><td>Speed and focus</td><td>Fewer duplicate builds; clear owners to ask; pain points in one list.</td><td>Spotify built Backstage, a catalog of every tool and its owner, to fight sprawl; more than 3,000 organizations have adopted it (CNCF, 2024). Moderna had 750 custom GPTs within two months of rollout (OpenAI case study, 2024)</td></tr>
+    <tr><td>Climate</td><td>Reuse avoids agent runs; the footprint tab turns the AI and climate position into a number.</td><td>AI Use Policy, section 7</td></tr>
+  </table>
+  <h3 style="margin:22px 0 10px">Hosting it</h3>
+  <table class="map">
+    <tr><th style="width:24%">Option</th><th>How</th><th style="width:30%">Good for</th></tr>
+    <tr><td>Start today</td><td>Open this file in a browser. Export JSON and save it in the shared drive after changes.</td><td>Trying it this week</td></tr>
+    <tr><td>Shared, with history</td><td>Put this page and <code>library.json</code> in a private repository; changes go through pull requests, which gives the audit trail SOC 2 likes. Serve it on an internal page that requires the team's login.</td><td>The long-term home</td></tr>
+    <tr><td>Inside existing tools</td><td>Keep the same fields as a table in the team's workspace tool. The page's fields are the template.</td><td>If no one wants another page</td></tr>
+  </table>
+</section>
+
+</div></main>
+
+<footer class="page"><div class="wrap">Live demo, December 2026. Built by Dawn Dank as part of an MBA change project; not a company's live tool. Footprint figures are estimates with wide uncertainty. <a href="../index.html" style="color:inherit">Back to the case study</a></div></footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Add or edit an entry">
+  <header><h3 id="dTitle">Add an entry</h3><button class="btn light small" id="dClose">Close</button></header>
+  <div class="form" id="form">
+    <label>Name<input id="fName" placeholder="Example: Fund category mapper"></label>
+    <div class="row">
+      <label>Kind<select id="fKind"></select></label>
+      <label>Status<select id="fStat"></select></label>
+    </div>
+    <label>What it does<textarea id="fDesc" style="min-height:80px" placeholder="One or two sentences anyone on the team understands"></textarea></label>
+    <div class="row">
+      <label>Owner<input id="fOwner" placeholder="Name or role"></label>
+      <label>Vendor or tool<input id="fVendor" placeholder="Example: [coding assistant name]"></label>
+    </div>
+    <div class="row">
+      <label>Most sensitive data it touches<select id="fDataC"></select><span class="hint">See the AI Use Policy, section 3</span></label>
+      <label>Account<select id="fAcct"></select></label>
+    </div>
+    <div class="row">
+      <label>Where it lives<input id="fWhere" placeholder="Repo, folder or link"></label>
+      <label>Last reviewed<input id="fRev" type="date"></label>
+    </div>
+    <label>Tags<input id="fTags" placeholder="Comma separated, e.g. climate-tools, pdf, funds"></label>
+    <label>Known pain points<input id="fPain" placeholder="Optional; one line"></label>
+    <div id="fCheck"></div>
+  </div>
+  <footer><button class="btn light" id="dDelete" style="margin-right:auto">Delete</button><button class="btn light" id="dCancel">Cancel</button><button class="btn" id="dSave">Save</button></footer>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+"use strict";
+const KINDS=["Tool","Build","Prompt or skill","Agent or automation"];
+const STATUSES=["Approved","Pilot","Proposed","Not allowed","Retired"];
+const DATA=["Public","Internal","Confidential","Licensed","Client"];
+const DATA_HELP={Public:"Public info: website copy, published fund data",Internal:"Internal notes and plans, no client details",Confidential:"Source code, security details, financials",Licensed:"Third-party data under licence, e.g. holdings data",Client:"Client or employee data: plan lineups, participant details"};
+const ACCTS=["Company account, training off","Company account, training not confirmed","Personal or free account","Not applicable"];
+const KEY="ai-library-demo-v1";
+const today=new Date();
+const iso=d=>d.toISOString().slice(0,10);
+const monthsAgo=m=>{const d=new Date(today);d.setMonth(d.getMonth()-m);return iso(d);};
+
+const EXAMPLES=[
+ {name:"Coding assistant",kind:"Tool",status:"Approved",desc:"Writes and reviews code for the platform. Every AI-written change goes through normal review and tests.",owner:"CTO",vendor:"[name to confirm]",data:"Confidential",acct:"Company account, training not confirmed",where:"Team account",rev:monthsAgo(1),tags:"code, review",reuse:5,pain:[]},
+ {name:"Chat assistant for drafting and research",kind:"Tool",status:"Approved",desc:"Drafts emails, summarizes research and checks writing. No client or employee data goes in.",owner:"COO",vendor:"[name to confirm]",data:"Internal",acct:"Company account, training off",where:"Team account",rev:monthsAgo(2),tags:"writing, research",reuse:6,pain:[]},
+ {name:"Fund category mapper prompt",kind:"Prompt or skill",status:"Pilot",desc:"Maps a fund name to its category (target date, large-cap, bonds) so lower-carbon alternatives stay like-for-like.",owner:"Builder A",vendor:"Coding assistant",data:"Public",acct:"Company account, training not confirmed",where:"repo/prompts/fund-category.md",rev:monthsAgo(3),tags:"climate-tools, funds, categories",reuse:2,pain:[{t:"Misreads share-class suffixes, so some funds land in the wrong category",s:"Medium"}]},
+ {name:"Plan lineup intake parser",kind:"Build",status:"Pilot",desc:"Reads a client's fund lineup from a recordkeeper export and loads it for a plan emissions assessment.",owner:"Builder B",vendor:"Coding assistant",data:"Client",acct:"Company account, training not confirmed",where:"repo/intake/",rev:monthsAgo(4),tags:"plan-lens, lineup, pdf, intake",reuse:1,pain:[{t:"Breaks on scanned PDFs with merged columns; rows fixed by hand",s:"High"}]},
+ {name:"Plain-language fund comparison copy",kind:"Prompt or skill",status:"Proposed",desc:"Turns a before-and-after swap into two plain sentences for the participant screen, fees stated as plainly as carbon.",owner:"Climate Transition",vendor:"Chat assistant",data:"Public",acct:"Company account, training off",where:"Not built yet",rev:"",tags:"climate-tools, copy, participants",reuse:0,pain:[]},
+ {name:"Meeting transcription bot",kind:"Tool",status:"Not allowed",desc:"Joins calls to transcribe them. Not allowed on client calls, where it would capture client and employee details.",owner:"COO",vendor:"[name]",data:"Client",acct:"Personal or free account",where:"n/a",rev:monthsAgo(1),tags:"meetings, notes",reuse:0,pain:[{t:"Easy to leave running by accident when a client joins",s:"High"}]},
+ {name:"Weekly emissions data refresh agent",kind:"Agent or automation",status:"Pilot",desc:"Pulls updated holdings and emissions inputs each week and flags funds whose carbon intensity moved more than 10%.",owner:"CTO",vendor:"Coding assistant",data:"Licensed",acct:"Company account, training not confirmed",where:"repo/jobs/refresh",rev:monthsAgo(8),tags:"data, holdings, emissions, plan-lens",reuse:3,pain:[{t:"Runs the full refresh even when nothing changed; could run only on new data",s:"Medium"}]},
+ {name:"Employer preview sample-lineup generator",kind:"Build",status:"Approved",desc:"Creates realistic sample fund lineups for the public employer preview, so no real client data is ever shown.",owner:"Builder A",vendor:"Coding assistant",data:"Public",acct:"Company account, training off",where:"repo/preview/samples",rev:monthsAgo(2),tags:"employer-preview, sample-data, plan-lens",reuse:2,pain:[]}
+].map((e,i)=>Object.assign({id:"ex"+(i+1),example:true},e));
+
+let items=load();
+function load(){try{const s=localStorage.getItem(KEY);if(s){const v=JSON.parse(s);if(Array.isArray(v))return v;}}catch(e){}return JSON.parse(JSON.stringify(EXAMPLES));}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(items));}catch(e){}}
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const initials=n=>esc(String(n||"?").split(/\s+/).filter(Boolean).map(w=>w[0]).join("").slice(0,2).toUpperCase());
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove("on"),2200);}
+function reviewDue(e){if(!e.rev)return e.status==="Approved"||e.status==="Pilot";const d=new Date(e.rev);const lim=new Date(today);lim.setMonth(lim.getMonth()-6);return d<lim;}
+function policyIssues(e){
+  const out=[];
+  const sensitive=["Client","Confidential","Licensed"].includes(e.data);
+  if(sensitive&&e.acct==="Personal or free account"&&e.status!=="Not allowed")out.push(["red","Policy: "+e.data.toLowerCase()+" data never goes into a personal or free AI account (section 3)."]);
+  if(sensitive&&e.acct==="Company account, training not confirmed")out.push(["amber","Confirm that model training on our inputs is off for this account before it touches "+e.data.toLowerCase()+" data."]);
+  if(e.data==="Licensed")out.push(["amber","Check that the data licence allows use in this AI tool."]);
+  if(e.data==="Client"&&e.status==="Approved"&&e.acct!=="Company account, training off")out.push(["red","Approved for client data only with a company account and training off."]);
+  return out;
+}
+function opts(sel,arr,first){sel.innerHTML=(first?`<option value="">${first}</option>`:"")+arr.map(v=>`<option>${esc(v)}</option>`).join("");}
+
+/* stats */
+function renderStats(){
+  const n=items.length,appr=items.filter(e=>e.status==="Approved"&&e.kind==="Tool").length,
+  builds=items.filter(e=>e.kind!=="Tool").length,owners=new Set(items.map(e=>(e.owner||"").trim()).filter(Boolean)).size,
+  due=items.filter(e=>e.status!=="Retired"&&e.status!=="Not allowed"&&reviewDue(e)).length,
+  reuse=items.reduce((a,e)=>a+(+e.reuse||0),0);
+  const s=[[n,"entries"],[appr,"approved tools"],[builds,"builds, prompts and agents"],[owners,"named owners"],[due,"need review",due>0],[reuse,"reuses logged"]];
+  $("#stats").innerHTML=s.map(([v,l,w])=>`<div class="stat${w?" warn":""}"><b>${v}</b><span>${l}</span></div>`).join("");
+}
+
+/* library */
+function renderGrid(){
+  const q=$("#q").value.trim().toLowerCase(),t=$("#fType").value,st=$("#fStatus").value,d=$("#fData").value;
+  const list=items.filter(e=>(!t||e.kind===t)&&(!st||e.status===st)&&(!d||e.data===d)&&(!q||[e.name,e.desc,e.tags,e.owner,e.vendor].join(" ").toLowerCase().includes(q)));
+  if(!list.length){$("#grid").innerHTML=`<div class="empty">Nothing matches. Building something new? <button class="btn small" onclick="document.getElementById('addBtn').click()">Add it</button></div>`;return;}
+  $("#grid").innerHTML=list.map(e=>{
+    const iss=policyIssues(e),due=e.status!=="Retired"&&e.status!=="Not allowed"&&reviewDue(e);
+    return `<article class="card">
+      <div class="card-top">${e.example?'<span class="chip example">EXAMPLE</span>':""}<span class="chip st-${esc(e.status.replace(/ /g,"-"))}">${esc(e.status)}</span><span class="chip">${esc(e.kind)}</span>${due?'<span class="chip" style="background:var(--amber-l);border-color:#EBD9A0;color:#5B4708">Review due</span>':""}</div>
+      <h3>${esc(e.name)}</h3>
+      <p class="desc">${esc(e.desc)}</p>
+      <div class="meta"><b>Data</b><span title="${esc(DATA_HELP[e.data]||"")}">${esc(e.data)}</span><b>Account</b><span>${esc(e.acct)}</span><b>Vendor</b><span>${esc(e.vendor||"–")}</span><b>Lives in</b><span>${esc(e.where||"–")}</span>${e.tags?`<b>Tags</b><span>${esc(e.tags)}</span>`:""}</div>
+      ${iss.map(([c,m])=>`<div class="flag${c==="amber"?" amber":""}">${esc(m)}</div>`).join("")}
+      ${(e.pain||[]).length?`<div class="flag amber"><b>Pain point:</b> ${esc(e.pain[0].t)}${e.pain.length>1?` (+${e.pain.length-1} more)`:""}</div>`:""}
+      <div class="card-foot"><span class="owner"><span class="av">${initials(e.owner)}</span>${esc(e.owner||"No owner yet")}</span>
+        <span style="display:flex;gap:6px;align-items:center"><span class="reuse">${+e.reuse||0} reuse${(+e.reuse||0)===1?"":"s"}</span>
+        <button class="btn light small" data-reuse="${esc(e.id)}">I reused this</button><button class="btn light small" data-edit="${esc(e.id)}">Edit</button></span></div>
+    </article>`;}).join("");
+}
+
+/* drawer */
+let editing=null;
+function openDrawer(e,preset){
+  editing=e?e.id:null;$("#dTitle").textContent=e?"Edit entry":"Add an entry";$("#dDelete").style.display=e?"":"none";
+  const v=e||Object.assign({name:"",kind:"Build",status:"Proposed",desc:"",owner:"",vendor:"",data:"Internal",acct:"Company account, training off",where:"",rev:iso(today),tags:"",pain:[]},preset||{});
+  $("#fName").value=v.name;$("#fKind").value=v.kind;$("#fStat").value=v.status;$("#fDesc").value=v.desc;$("#fOwner").value=v.owner;$("#fVendor").value=v.vendor||"";
+  $("#fDataC").value=v.data;$("#fAcct").value=v.acct;$("#fWhere").value=v.where||"";$("#fRev").value=v.rev||"";$("#fTags").value=v.tags||"";$("#fPain").value=(v.pain&&v.pain[0]&&v.pain[0].t)||"";
+  liveCheck();$("#drawer").classList.add("on");$("#scrim").classList.add("on");setTimeout(()=>$("#fName").focus(),50);
+}
+function closeDrawer(){$("#drawer").classList.remove("on");$("#scrim").classList.remove("on");}
+function formVal(){return{name:$("#fName").value.trim(),kind:$("#fKind").value,status:$("#fStat").value,desc:$("#fDesc").value.trim(),owner:$("#fOwner").value.trim(),vendor:$("#fVendor").value.trim(),data:$("#fDataC").value,acct:$("#fAcct").value,where:$("#fWhere").value.trim(),rev:$("#fRev").value,tags:$("#fTags").value.trim()};}
+function liveCheck(){const iss=policyIssues(formVal());$("#fCheck").innerHTML=iss.length?iss.map(([c,m])=>`<div class="flag${c==="amber"?" amber":""}">${esc(m)}</div>`).join(""):`<div class="flag" style="background:var(--leaf-l);border-color:#BFD5A9;color:#2F4A2C">No policy flags for this combination.</div>`;}
+function saveDrawer(){
+  const v=formVal();if(!v.name){toast("Give it a name first");$("#fName").focus();return;}
+  const painTxt=$("#fPain").value.trim();
+  if(editing){const e=items.find(x=>x.id===editing);const oldPain=e.pain||[];Object.assign(e,v,{example:false});
+    if(painTxt&&(!oldPain[0]||oldPain[0].t!==painTxt))e.pain=[{t:painTxt,s:"Medium"}].concat(oldPain.slice(oldPain[0]&&oldPain[0].t?1:0));}
+  else items.unshift(Object.assign({id:"e"+Date.now().toString(36),example:false,reuse:0,pain:painTxt?[{t:painTxt,s:"Medium"}]:[]},v));
+  save();renderAll();closeDrawer();toast("Saved to the Library");
+}
+
+/* build check */
+const STOP=new Set("a an the and or of to for in on with from that this it is be by as at we our i want build make script tool which each into so can will use using".split(" "));
+const toks=s=>String(s||"").toLowerCase().replace(/[^a-z0-9\s-]/g," ").split(/[\s-]+/).filter(w=>w.length>2&&!STOP.has(w)).map(w=>w.replace(/(ing|ed|es|s)$/,""));
+function similar(text){
+  const q=new Set(toks(text));if(!q.size)return[];
+  return items.filter(e=>e.status!=="Retired").map(e=>{const d=new Set(toks([e.name,e.desc,e.tags].join(" ")));let hit=0;q.forEach(w=>{if(d.has(w))hit++;});return{e,score:Math.round(100*hit/Math.max(3,Math.min(q.size,d.size)))};}).filter(x=>x.score>=20).sort((a,b)=>b.score-a.score).slice(0,4);
+}
+function runCheck(){
+  const text=$("#idea").value.trim();$("#proposeBtn").disabled=!text;
+  if(!text){$("#verdict").innerHTML="";$("#matches").innerHTML="";return;}
+  const m=similar(text);
+  $("#verdict").innerHTML=m.length&&m[0].score>=45?`<div class="verdict reuse">Something close already exists. Talk to ${esc(m[0].e.owner||"its owner")} about “${esc(m[0].e.name)}” before you build.</div>`
+    :m.length?`<div class="verdict new">Partly covered. Check the matches below; if none fits, add yours as Proposed.</div>`
+    :`<div class="verdict new">Nothing similar yet. Add it as Proposed so nobody else starts the same thing.</div>`;
+  $("#matches").innerHTML=m.map(x=>`<div class="match"><div class="score">${Math.min(100,x.score)}%<small>overlap</small></div><div><b>${esc(x.e.name)}</b> <span class="chip st-${esc(x.e.status.replace(/ /g,"-"))}">${esc(x.e.status)}</span><div style="font-size:14px;color:#3C4846;margin-top:4px">${esc(x.e.desc)}</div><div style="font-size:13px;color:var(--muted);margin-top:4px">Owner: ${esc(x.e.owner||"–")} · Data: ${esc(x.e.data)}</div></div></div>`).join("");
+}
+
+/* pain */
+function renderPain(){
+  opts($("#pEntry"),items.map(e=>e.name));
+  const all=[];items.forEach(e=>(e.pain||[]).forEach((p,i)=>all.push({e,p,i})));
+  const cols=[["High","var(--clay)"],["Medium","var(--amber)"],["Low","var(--sage)"]];
+  $("#painCols").innerHTML=cols.map(([s,c])=>{const list=all.filter(x=>x.p.s===s);return `<div class="col"><h3><span class="dot" style="background:${c}"></span>${s} (${list.length})</h3>${list.map(x=>`<div class="pcard">${esc(x.p.t)}<div class="src">${esc(x.e.name)} · owner ${esc(x.e.owner||"–")}${x.e.example?" · example":""}</div></div>`).join("")||'<div class="empty" style="padding:16px">None</div>'}</div>`;}).join("");
+}
+
+/* footprint */
+const FP=[
+ ["heavy","Heavy coding-agent users","people who run agents most days",2,1],
+ ["heavyKwh","Energy per heavy user, per working day","kWh; published: 1.3 (Couch) to ≈4.8 (Hausfather)",3,0.1],
+ ["light","Light agent users","occasional agent tasks",2,1],
+ ["lightShare","Light user intensity","% of a heavy user",15,1],
+ ["people","People using chat assistants","",6,1],
+ ["prompts","Chat prompts per person per day","",40,1],
+ ["wh","Energy per chat prompt","Wh; 0.24 (Google median) to 0.34 (OpenAI average)",0.3,0.01],
+ ["weeks","Working weeks per year","",46,1],
+ ["grid","Grid emissions factor","kg CO2e per kWh; US average 0.35 (EPA eGRID2023)",0.35,0.01],
+ ["avoid","Agent runs avoided per reuse","rough guess; tune with experience",10,1],
+ ["perRun","Energy per agent run","kWh; ≈0.15 per typed request (Hausfather)",0.15,0.01]
+];
+const fpState={};FP.forEach(([k,,,d])=>fpState[k]=d);
+function renderFpInputs(){$("#fpInputs").innerHTML=FP.map(([k,l,h,d,st])=>`<label for="fp-${k}">${esc(l)}${h?`<small>${esc(h)}</small>`:""}</label><input id="fp-${k}" type="number" min="0" step="${st}" value="${fpState[k]}">`).join("");
+  FP.forEach(([k])=>$("#fp-"+k).addEventListener("input",ev=>{fpState[k]=Math.max(0,parseFloat(ev.target.value)||0);calcFp();}));}
+function fmt(n,d){return n.toLocaleString(undefined,{maximumFractionDigits:d,minimumFractionDigits:d});}
+function calcFp(){
+  const s=fpState,heavy=s.heavy*s.heavyKwh*s.weeks*5,light=s.light*s.heavyKwh*(s.lightShare/100)*s.weeks*5,chat=s.people*s.prompts*(s.wh/1000)*s.weeks*5;
+  const kwh=heavy+light+chat,t=kwh*s.grid/1000,flights=t;
+  $("#fpBig").innerHTML=`<div><b>${fmt(kwh,0)}</b><span>kWh a year</span></div><div><b>${fmt(t,2)}</b><span>tonnes CO2e a year</span></div><div><b>${fmt(flights,1)}</b><span>London–New York round trips</span></div>`;
+  const pct=v=>kwh?(100*v/kwh):0;
+  $("#fpBar").innerHTML=`<div style="width:${pct(heavy)}%;background:var(--forest)"></div><div style="width:${pct(light)}%;background:var(--sage)"></div><div style="width:${pct(chat)}%;background:var(--leaf)"></div>`;
+  $("#fpBar").setAttribute("aria-label",`Coding agents ${fmt(pct(heavy),0)}%, light agent use ${fmt(pct(light),0)}%, chat ${fmt(pct(chat),1)}%`);
+  $("#fpRead").innerHTML=`Coding agents are <b>${fmt(pct(heavy+light),0)}%</b> of the estimate and chat is <b>${fmt(pct(chat),1)}%</b>. The lever is fewer, better-aimed agent runs: reuse what exists, stop loops that aren't needed, and use smaller models when they do the job.`;
+  const reuses=items.reduce((a,e)=>a+(+e.reuse||0),0),saved=reuses*s.avoid*s.perRun;
+  $("#fpReuse").textContent=`${reuses} reuses logged × ${s.avoid} avoided runs × ${s.perRun} kWh ≈ ${fmt(saved,1)} kWh and ${fmt(saved*s.grid,1)} kg CO2e not spent, plus the build time saved.`;
+}
+
+/* tabs */
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-selected",x===b));document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("on",p.id==="p-"+b.dataset.tab));if(b.dataset.tab==="footprint")calcFp();history.replaceState(null,"","#"+b.dataset.tab);}));
+
+/* wiring */
+opts($("#fType"),KINDS,"All kinds");opts($("#fStatus"),STATUSES,"All statuses");opts($("#fData"),DATA,"All data classes");
+opts($("#fKind"),KINDS);opts($("#fStat"),STATUSES);opts($("#fDataC"),DATA);opts($("#fAcct"),ACCTS);
+["#q","#fType","#fStatus","#fData"].forEach(s=>$(s).addEventListener("input",renderGrid));
+$("#addBtn").addEventListener("click",()=>openDrawer(null));
+$("#dClose").addEventListener("click",closeDrawer);$("#dCancel").addEventListener("click",closeDrawer);$("#scrim").addEventListener("click",closeDrawer);
+$("#dSave").addEventListener("click",saveDrawer);
+$("#dDelete").addEventListener("click",()=>{if(!editing)return;const e=items.find(x=>x.id===editing);if(confirm(`Delete “${e.name}” from this browser's copy of the Library?`)){items=items.filter(x=>x.id!==editing);save();renderAll();closeDrawer();toast("Deleted");}});
+["#fDataC","#fAcct","#fStat"].forEach(s=>$(s).addEventListener("input",liveCheck));
+$("#grid").addEventListener("click",ev=>{const r=ev.target.closest("[data-reuse]"),ed=ev.target.closest("[data-edit]");
+  if(r){const e=items.find(x=>x.id===r.dataset.reuse);e.reuse=(+e.reuse||0)+1;save();renderAll();toast("Reuse logged. Thanks for not rebuilding it.");}
+  if(ed)openDrawer(items.find(x=>x.id===ed.dataset.edit));});
+$("#checkBtn").addEventListener("click",runCheck);$("#idea").addEventListener("input",()=>{$("#proposeBtn").disabled=!$("#idea").value.trim();});
+$("#proposeBtn").addEventListener("click",()=>{const t=$("#idea").value.trim();openDrawer(null,{name:t.split(/[.\n]/)[0].slice(0,70),desc:t,status:"Proposed"});});
+$("#pAdd").addEventListener("click",()=>{const t=$("#pText").value.trim();if(!t){toast("Describe the pain point first");return;}const e=items.find(x=>x.name===$("#pEntry").value);if(!e)return;e.pain=(e.pain||[]).concat([{t,s:$("#pSev").value}]);$("#pText").value="";save();renderAll();toast("Pain point added");});
+$("#resetBtn").addEventListener("click",()=>{if(confirm("Replace this browser's Library with the starter examples? Export first if you want to keep your entries.")){items=JSON.parse(JSON.stringify(EXAMPLES));save();renderAll();toast("Starter examples restored");}});
+$("#exportBtn").addEventListener("click",()=>{const blob=new Blob([JSON.stringify({exported:new Date().toISOString(),entries:items},null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="library.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast("library.json downloaded");});
+$("#importFile").addEventListener("change",ev=>{const f=ev.target.files[0];if(!f)return;f.text().then(txt=>{const v=JSON.parse(txt);const arr=Array.isArray(v)?v:v.entries;if(!Array.isArray(arr))throw new Error("no entries");items=arr.map(e=>Object.assign({id:"e"+Math.random().toString(36).slice(2,8),pain:[],reuse:0},e));save();renderAll();toast(`Imported ${items.length} entries`);}).catch(()=>toast("That file isn't a Library export"));ev.target.value="";});
+document.addEventListener("keydown",ev=>{if(ev.key==="Escape")closeDrawer();});
+
+function renderAll(){renderStats();renderGrid();renderPain();calcFp();}
+renderFpInputs();renderAll();
+const h=location.hash.slice(1);if(h){const b=document.querySelector(`.tab[data-tab="${h}"]`);if(b)b.click();}
+})();
+</script>
+</body>
+</html>
