@@ -1,0 +1,77 @@
+/* Shared document style for the Investature AI hand-off kit.
+   Palette and type follow investature.com (Libre Franklin; slate green, sage, pale leaf). */
+:root{
+  --forest:#364241; --ink:#1F2A28; --sage:#768F74; --sage-d:#56704F; --leaf:#CCDFB5; --leaf-l:#E8F0DE;
+  --mist:#F2F5F0; --paper:#FBFCFA; --line:#DCE4D8; --muted:#5E6B68;
+  --amber:#E9B949; --amber-l:#FBF0CF; --clay:#A8492E; --clay-l:#F6E1D9; --sky:#3F6E8C; --sky-l:#E1ECF3;
+}
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:#E9EDE7;color:var(--ink);font:10.5pt/1.55 "Libre Franklin",Arial,Helvetica,sans-serif}
+.sheet{max-width:8.5in;margin:24px auto;background:#fff;box-shadow:0 2px 24px rgba(31,42,40,.12)}
+.inner{padding:.55in .7in .6in}
+a{color:var(--sage-d)}
+/* cover band */
+.band{background:var(--forest);color:#fff;padding:.5in .7in .42in;position:relative;overflow:hidden}
+.band .eyebrow{font-size:8.5pt;letter-spacing:.2em;font-weight:700;color:var(--leaf);text-transform:uppercase}
+.band h1{font-size:30pt;line-height:1.08;margin:8px 0 6px;font-weight:700;letter-spacing:-.01em}
+.band .sub{font-size:12.5pt;color:#D8E4D2;margin:0;max-width:5.6in}
+.band .facts{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:16px;font-size:9pt;color:#D8E4D2}
+.band .facts b{color:#fff;font-weight:600}
+.band svg.rings{position:absolute;right:-60px;top:-40px;width:300px;height:300px;opacity:.22}
+.draft{background:var(--amber-l);color:#5B4708;font-size:8.8pt;padding:8px .7in;border-bottom:1px solid #EBD9A0}
+/* type */
+h2{font-size:15pt;margin:26px 0 8px;display:flex;align-items:center;gap:10px;break-after:avoid;line-height:1.2}
+h2 .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--leaf);color:var(--forest);display:grid;place-items:center;font-size:10.5pt;font-weight:700}
+h3{font-size:11.5pt;margin:16px 0 6px;break-after:avoid}
+p{margin:0 0 8px}
+ul,ol{margin:4px 0 10px;padding-left:20px}
+li{margin:3px 0}
+.muted{color:var(--muted)}
+.small{font-size:9pt}
+mark.tc{background:var(--amber-l);color:#5B4708;padding:0 4px;border-radius:3px;font-weight:600;font-size:.92em}
+.lead{font-size:11.5pt;color:#33403D}
+/* cards & callouts */
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:10px 0 6px}
+.cards.three{grid-template-columns:repeat(3,1fr)}
+.card{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--paper);break-inside:avoid}
+.card .k{display:flex;align-items:center;gap:8px;font-weight:700;font-size:10.5pt;margin-bottom:3px}
+.card .k i{flex:none;font-style:normal;width:22px;height:22px;border-radius:50%;background:var(--forest);color:#fff;display:grid;place-items:center;font-size:9pt;font-weight:700}
+.card p{margin:0;font-size:9.6pt;color:#33403D}
+.callout{border-radius:10px;padding:10px 14px;margin:10px 0;background:var(--mist);border:1px solid var(--line);break-inside:avoid}
+.callout.leaf{background:var(--leaf-l);border-color:#C6D9B2}
+.callout.amber{background:var(--amber-l);border-color:#EBD9A0;color:#4A3A08}
+.callout.dark{background:var(--forest);border-color:var(--forest);color:#fff}
+.callout.dark b{color:var(--leaf)}
+.callout h3{margin-top:0}
+.quote{font-size:12pt;line-height:1.45;font-weight:500}
+/* tables */
+table{width:100%;border-collapse:collapse;margin:8px 0 12px;font-size:9.4pt;break-inside:auto}
+th,td{text-align:left;vertical-align:top;padding:6px 8px;border-bottom:1px solid var(--line)}
+th{background:var(--mist);font-weight:700;font-size:8.8pt;letter-spacing:.01em}
+tr{break-inside:avoid}
+td.yes{color:#2F5A2A;font-weight:600}
+td.no{color:#8A3A22;font-weight:600}
+td.mid{color:#5B4708;font-weight:600}
+.pill{display:inline-block;font-size:8pt;font-weight:700;padding:1px 7px;border-radius:999px;background:var(--mist);border:1px solid var(--line)}
+.pill.ok{background:var(--leaf-l);border-color:#C6D9B2;color:#2F4A2C}
+.pill.warn{background:var(--amber-l);border-color:#EBD9A0;color:#5B4708}
+.pill.stop{background:var(--clay-l);border-color:#E6BCAD;color:#7A2F1B}
+/* footer */
+.foot{border-top:1px solid var(--line);margin-top:22px;padding-top:10px;font-size:8.5pt;color:var(--muted)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.sig{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:10px}
+.sig div{border-top:1px solid var(--ink);padding-top:4px;font-size:8.8pt;color:var(--muted)}
+.pb{break-before:page}
+@page{size:Letter;margin:.45in 0 .5in}
+@page:first{margin-top:0}
+@media print{
+  body{background:#fff}
+  .sheet{margin:0;box-shadow:none;max-width:none}
+}
+.inner > h2:first-child{margin-top:0}
+
+/* Forest band, after the investature.com hero (original illustration in img/forest.svg) */
+.band{background:linear-gradient(100deg,rgba(54,66,65,.98) 0%,rgba(54,66,65,.93) 42%,rgba(54,66,65,.5) 78%,rgba(54,66,65,.25) 100%),url(img/forest.svg) right bottom/cover no-repeat;padding-bottom:.55in}
+.band svg.rings{display:none}
+.band h1{text-shadow:0 1px 18px rgba(31,42,40,.35)}
